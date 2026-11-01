@@ -1,0 +1,34 @@
+{
+  "source_id": "day-03-eva",
+  "source_type": "simulated_activity_dataset",
+  "synthetic": true,
+  "recording_media_exists": false,
+  "actor_id": "person.eva",
+  "day": 3,
+  "observations": [
+    {
+      "id": "d3.eva.ready",
+      "day": 3,
+      "actor_id": "person.eva",
+      "source_id": "day-03-eva",
+      "business_object_id": "JP-801",
+      "observed_at": "2026-11-04T09:10:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Read digital quality handoff",
+      "description": "Eva sees QC marker and schedules collection C801. A booked collection is not goods collected or customer delivered.",
+      "status": "displayed",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "participant_ids": [
+        "client.northstar"
+      ]
+    }
+  ],
+  "coverage": {
+    "method": "authored synthetic states, no frame inspection",
+    "omitted_activity": "Not a full working day; no idle or unseen activity inferred."
+  }
+}

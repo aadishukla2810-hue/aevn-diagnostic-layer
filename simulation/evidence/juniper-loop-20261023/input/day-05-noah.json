@@ -1,0 +1,56 @@
+{
+  "source_id": "day-05-noah",
+  "source_type": "simulated_activity_dataset",
+  "synthetic": true,
+  "recording_media_exists": false,
+  "actor_id": "person.noah",
+  "day": 5,
+  "observations": [
+    {
+      "id": "d5.noah.confirm-rule",
+      "day": 5,
+      "actor_id": "person.noah",
+      "source_id": "day-05-noah",
+      "business_object_id": "ALL",
+      "observed_at": "2026-11-06T09:10:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Confirm approval rule in policy document",
+      "description": "Policy revision P-09 visibly saves the £2,000 coordinator threshold, effective 6 November 09:00 UTC, signed by Noah. Historical decisions remain unchanged.",
+      "status": "ui_saved",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "policy_confirmation": {
+        "rule_id": "commercial-approval",
+        "threshold_gbp": 2000,
+        "effective_at": "2026-11-06T09:00:00Z",
+        "document": "P-09"
+      }
+    },
+    {
+      "id": "d5.noah.paused-still",
+      "day": 5,
+      "actor_id": "person.noah",
+      "source_id": "day-05-noah",
+      "business_object_id": "ALL",
+      "observed_at": "2026-11-06T09:23:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Review invoice pilot state",
+      "description": "A2 remains Paused. No fix, redeployment, invoice issue or payment is evidenced. Manual workflow remains active.",
+      "status": "displayed",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "assumed_automation": "A2",
+      "real_deployment": false
+    }
+  ],
+  "coverage": {
+    "method": "authored synthetic states, no frame inspection",
+    "omitted_activity": "Not a full working day; no idle or unseen activity inferred."
+  }
+}

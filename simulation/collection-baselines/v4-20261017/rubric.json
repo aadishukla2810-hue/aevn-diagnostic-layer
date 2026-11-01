@@ -1,0 +1,14 @@
+{
+  "frozen_utc": "2026-10-17T06:22:18.565406+00:00",
+  "purpose": "Evaluate faithful recording activity collection, not business gap analysis. Scores are narrow test scores, not certification.",
+  "weights": {
+    "supported_claims_and_action_states": 4,
+    "material_action_coverage": 2,
+    "material_detail_retention": 2,
+    "usable_evidence_handoff": 2
+  },
+  "method": "Prepare selected reference checks from source before reading outputs. Each dimension is awarded by fraction of reviewed checks fully or partially satisfied. Partial=0.5. Record per-check judgments and arithmetic. Do not change thresholds or hide unsuccessful trials.",
+  "gate": "Each fresh clip must exceed 9.0 and contain no material invented completion claim. Report both runs, not only best.",
+  "efficiency": "Report extraction wall time, inspected coverage and available harness token usage; no invented dollar cost or claim of 8-hour scalability.",
+  "limits": "Two unseen-to-fresh-extractors clips from the same synthetic company; not new companies. Instructions restrict shared filesystem access but do not enforce it."
+}

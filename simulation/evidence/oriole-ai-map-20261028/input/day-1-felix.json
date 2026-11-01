@@ -1,0 +1,43 @@
+{
+  "source_id": "day-1-felix",
+  "actor_id": "person.felix",
+  "synthetic": true,
+  "recording_media_exists": false,
+  "coverage": {
+    "scope": "Selected displayed states and attributed reports; no unseen work inferred."
+  },
+  "observations": [
+    {
+      "id": "f.booked",
+      "source_id": "day-1-felix",
+      "actor_id": "person.felix",
+      "observed_at": "2026-11-02T11:10:00Z",
+      "activity": "View collection booking",
+      "description": "OC-472 has a collection slot booked for the next afternoon. Handover remains blank. Booking is not a collection event.",
+      "evidence_state": "observed",
+      "synthetic": true,
+      "business_object_id": "OC-472",
+      "participant_ids": [
+        "client.kestrel"
+      ]
+    },
+    {
+      "id": "f.pickup-send",
+      "source_id": "day-1-felix",
+      "actor_id": "person.felix",
+      "observed_at": "2026-11-02T11:15:00Z",
+      "activity": "Request pickup details",
+      "description": "Felix sends message Q-52 to Nadia in dispatch-desk / collection, asking which OC-472 probes are actually released. This has the same visible ID as the lab request but a different namespace, channel and participants.",
+      "evidence_state": "observed",
+      "synthetic": true,
+      "business_object_id": "OC-472",
+      "message": {
+        "namespace": "dispatch-desk",
+        "channel": "collection",
+        "id": "Q-52",
+        "direction": "outgoing",
+        "counterpart_actor_id": "person.nadia"
+      }
+    }
+  ]
+}

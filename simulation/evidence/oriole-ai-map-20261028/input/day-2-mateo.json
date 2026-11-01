@@ -1,0 +1,35 @@
+{
+  "source_id": "day-2-mateo",
+  "actor_id": "person.mateo",
+  "synthetic": true,
+  "recording_media_exists": false,
+  "coverage": {
+    "scope": "Selected displayed states and attributed reports; no unseen work inferred."
+  },
+  "observations": [
+    {
+      "id": "m.paper-report",
+      "source_id": "day-2-mateo",
+      "actor_id": "person.mateo",
+      "observed_at": "2026-11-03T09:25:00Z",
+      "activity": "Read technician explanation",
+      "description": "Mateo writes: I check the temperature on a paper bench sheet before entering results, and attach the signed sheet after the run. This explains the process, but the note is not direct footage of a paper check for either probe.",
+      "evidence_state": "reported",
+      "synthetic": true,
+      "business_object_id": "OC-472",
+      "execution_observed": false,
+      "kind": "reported_physical_activity"
+    },
+    {
+      "id": "m.retest",
+      "source_id": "day-2-mateo",
+      "actor_id": "person.mateo",
+      "observed_at": "2026-11-03T11:10:00Z",
+      "activity": "View new retest result",
+      "description": "OC-472-R2 is saved. The new 47B reading now meets tolerance. Its review status is Ready for quality review, not Approved. There is no subsequent quality-release record for 47B in this packet.",
+      "evidence_state": "observed",
+      "synthetic": true,
+      "business_object_id": "OC-472"
+    }
+  ]
+}

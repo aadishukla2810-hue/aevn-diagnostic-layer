@@ -1,0 +1,775 @@
+{
+  "schema_version": "aevn.company-state/1",
+  "revision": 3,
+  "annotations": [
+    {
+      "simulation_key": "q.qc",
+      "node": "activity.d1.ben.qc-report",
+      "question": "What happens between the physical colour check and dispatch, and where is its result handed over?",
+      "answer": "",
+      "author": "person.ben",
+      "type": "Simulation question",
+      "reference": "d1.ben.qc-report, d1.eva.dispatch-board",
+      "synthetic": true,
+      "source_ids": [
+        "d1.ben.qc-report",
+        "d1.eva.dispatch-board"
+      ],
+      "id": "a80ac88c-1516-4c87-bc10-98189e490f9c",
+      "based_on_revision": 1,
+      "created": "2026-10-23T11:53:33.858Z",
+      "evidence_state": "attributed_report",
+      "reconciliation": "pending"
+    },
+    {
+      "simulation_key": "q.stock",
+      "node": "activity.d1.omar.stock-request",
+      "question": "Who checks usable stock, and what excludes quarantined material?",
+      "answer": "",
+      "author": "person.ben",
+      "type": "Simulation question",
+      "reference": "d1.omar.stock-request",
+      "synthetic": true,
+      "source_ids": [
+        "d1.omar.stock-request"
+      ],
+      "id": "1a275cf3-5add-4c14-8d38-6a4587380e63",
+      "based_on_revision": 2,
+      "created": "2026-10-23T11:53:35.343Z",
+      "evidence_state": "attributed_report",
+      "reconciliation": "pending"
+    }
+  ],
+  "records": [],
+  "map": {
+    "schema_version": "evidence-connected-workflow/1.0",
+    "map_id": "juniper.five-day-loop-v2",
+    "version": "day-1",
+    "title": "Juniper Print Studio · Day 1 · See the existing work",
+    "simulation_day": 1,
+    "scope": {
+      "organization_as_displayed": "Juniper Print Studio · fictional",
+      "synthetic": true,
+      "simulation_manifest_url": "/simulation/evidence/juniper-loop-20261023/run-summary.json",
+      "mapping_method": "Generic observation projection plus separately authored primary-assistant interpretation; not autonomous AI synthesis."
+    },
+    "case": {
+      "id": "company.simulation",
+      "order_reference": "5 days / 6 people",
+      "customer_as_displayed": "Multiple fictional clients"
+    },
+    "employees": [
+      {
+        "id": "person.leah",
+        "display_name": "Leah Brooks",
+        "displayed_role": "Client coordinator",
+        "profile": {
+          "work_email": "leah@juniper.example",
+          "synthetic": true
+        },
+        "identity_scope": "fictional stable employee identifier",
+        "observation_ids": [
+          "d1.leah.brief",
+          "d1.leah.quote-v1",
+          "d1.leah.quote-v2",
+          "d1.leah.design-request"
+        ],
+        "observed_step_ids_in_local_order": [
+          "activity.d1.leah.brief",
+          "activity.d1.leah.quote-v1",
+          "activity.d1.leah.quote-v2",
+          "activity.d1.leah.design-request"
+        ]
+      },
+      {
+        "id": "person.isha",
+        "display_name": "Isha Rao",
+        "displayed_role": "Designer",
+        "profile": {
+          "work_email": "isha@juniper.example",
+          "synthetic": true
+        },
+        "identity_scope": "fictional stable employee identifier",
+        "observation_ids": [
+          "d1.isha.receive-brief",
+          "d1.isha.save-proof",
+          "d1.isha.send-proof"
+        ],
+        "observed_step_ids_in_local_order": [
+          "activity.d1.isha.receive-brief",
+          "activity.d1.isha.save-proof",
+          "activity.d1.isha.send-proof"
+        ]
+      },
+      {
+        "id": "person.omar",
+        "display_name": "Omar Chen",
+        "displayed_role": "Production planner",
+        "profile": {
+          "work_email": "omar@juniper.example",
+          "synthetic": true
+        },
+        "identity_scope": "fictional stable employee identifier",
+        "observation_ids": [
+          "d1.omar.capacity",
+          "d1.omar.stock-request"
+        ],
+        "observed_step_ids_in_local_order": [
+          "activity.d1.omar.capacity",
+          "activity.d1.omar.stock-request"
+        ]
+      },
+      {
+        "id": "person.ben",
+        "display_name": "Ben Ortiz",
+        "displayed_role": "Print operator",
+        "profile": {
+          "work_email": "ben@juniper.example",
+          "synthetic": true
+        },
+        "identity_scope": "fictional stable employee identifier",
+        "observation_ids": [
+          "d1.ben.other-job",
+          "d1.ben.qc-report"
+        ],
+        "observed_step_ids_in_local_order": [
+          "activity.d1.ben.other-job",
+          "activity.d1.ben.qc-report"
+        ]
+      },
+      {
+        "id": "person.eva",
+        "display_name": "Eva Kim",
+        "displayed_role": "Dispatch coordinator",
+        "profile": {
+          "work_email": "eva@juniper.example",
+          "synthetic": true
+        },
+        "identity_scope": "fictional stable employee identifier",
+        "observation_ids": [
+          "d1.eva.dispatch-board"
+        ],
+        "observed_step_ids_in_local_order": [
+          "activity.d1.eva.dispatch-board"
+        ]
+      },
+      {
+        "id": "person.noah",
+        "display_name": "Noah Reed",
+        "displayed_role": "Finance lead",
+        "profile": {
+          "work_email": "noah@juniper.example",
+          "synthetic": true
+        },
+        "identity_scope": "fictional stable employee identifier",
+        "observation_ids": [
+          "d1.noah.quote-copy",
+          "d1.noah.baseline"
+        ],
+        "observed_step_ids_in_local_order": [
+          "activity.d1.noah.quote-copy",
+          "activity.d1.noah.baseline"
+        ]
+      }
+    ],
+    "other_participants": [
+      {
+        "id": "client.northstar",
+        "name_as_displayed": "Mira (fictional client)",
+        "context": "Northstar Museum client"
+      },
+      {
+        "id": "client.elm",
+        "name_as_displayed": "Jules (fictional client)",
+        "context": "Elm Gallery client"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "activity.d1.leah.brief",
+        "actor_id": "person.leah",
+        "participant_ids": [
+          "client.northstar"
+        ],
+        "label": "Review customer brief",
+        "kind": "document_activity",
+        "status": "displayed",
+        "summary": "Northstar Museum requests 600 A5 booklets, delivery Friday. Customer contact Mira is fictional; address mira@northstar.example. No proof is approved yet.",
+        "observation_ids": [
+          "d1.leah.brief"
+        ],
+        "evidence_state": "simulated_observation",
+        "business_object_id": "JP-801",
+        "source_day": 1
+      },
+      {
+        "id": "activity.d1.leah.quote-v1",
+        "actor_id": "person.leah",
+        "participant_ids": [
+          "client.northstar"
+        ],
+        "label": "Save first quote",
+        "kind": "document_activity",
+        "status": "ui_saved",
+        "summary": "Quote Q-801 revision 1 is visibly saved: 600 booklets, £1,440, 120 gsm stock.",
+        "observation_ids": [
+          "d1.leah.quote-v1"
+        ],
+        "evidence_state": "simulated_observation",
+        "business_object_id": "JP-801",
+        "source_day": 1
+      },
+      {
+        "id": "activity.d1.leah.quote-v2",
+        "actor_id": "person.leah",
+        "participant_ids": [
+          "client.northstar"
+        ],
+        "label": "Save revised quote",
+        "kind": "document_activity",
+        "status": "ui_saved",
+        "summary": "Quote Q-801 revision 2 is visibly saved: customer now requests 170 gsm, £1,680. Revision 1 remains in history.",
+        "observation_ids": [
+          "d1.leah.quote-v2"
+        ],
+        "evidence_state": "simulated_observation",
+        "business_object_id": "JP-801",
+        "source_day": 1
+      },
+      {
+        "id": "activity.d1.leah.design-request",
+        "actor_id": "person.leah",
+        "participant_ids": [
+          "client.northstar"
+        ],
+        "label": "Send design handoff",
+        "kind": "message_activity",
+        "status": "sender_post_visible",
+        "summary": "Posted message M801-D asks Isha for proof v2; includes Q-801 rev2, £1,680 and requested Friday delivery.",
+        "observation_ids": [
+          "d1.leah.design-request"
+        ],
+        "evidence_state": "simulated_observation",
+        "business_object_id": "JP-801",
+        "source_day": 1
+      },
+      {
+        "id": "activity.d1.isha.receive-brief",
+        "actor_id": "person.isha",
+        "participant_ids": [
+          "client.northstar"
+        ],
+        "label": "Read design handoff",
+        "kind": "incoming_message",
+        "status": "displayed",
+        "summary": "Isha workspace displays M801-D, requesting proof v2 for the revised 170 gsm quote.",
+        "observation_ids": [
+          "d1.isha.receive-brief"
+        ],
+        "evidence_state": "simulated_observation",
+        "business_object_id": "JP-801",
+        "source_day": 1
+      },
+      {
+        "id": "activity.d1.isha.save-proof",
+        "actor_id": "person.isha",
+        "participant_ids": [
+          "client.northstar"
+        ],
+        "label": "Save proof v2",
+        "kind": "document_activity",
+        "status": "ui_saved",
+        "summary": "Proof P-801-v2 is visibly saved. Approval cell says Awaiting customer. No approved production file exists.",
+        "observation_ids": [
+          "d1.isha.save-proof"
+        ],
+        "evidence_state": "simulated_observation",
+        "business_object_id": "JP-801",
+        "source_day": 1
+      },
+      {
+        "id": "activity.d1.isha.send-proof",
+        "actor_id": "person.isha",
+        "participant_ids": [
+          "client.northstar"
+        ],
+        "label": "Send proof link to coordinator",
+        "kind": "message_activity",
+        "status": "sender_post_visible",
+        "summary": "Message M801-P to Leah contains proof P-801-v2 and asks her to obtain customer approval.",
+        "observation_ids": [
+          "d1.isha.send-proof"
+        ],
+        "evidence_state": "simulated_observation",
+        "business_object_id": "JP-801",
+        "source_day": 1
+      },
+      {
+        "id": "activity.d1.omar.capacity",
+        "actor_id": "person.omar",
+        "participant_ids": [
+          "client.northstar"
+        ],
+        "label": "Review tentative production slot",
+        "kind": "document_activity",
+        "status": "displayed",
+        "summary": "Planner displays tentative Thursday slot; hard prerequisites are current proof approval and physical stock check. The slot is not released.",
+        "observation_ids": [
+          "d1.omar.capacity"
+        ],
+        "evidence_state": "simulated_observation",
+        "business_object_id": "JP-801",
+        "source_day": 1
+      },
+      {
+        "id": "activity.d1.omar.stock-request",
+        "actor_id": "person.omar",
+        "participant_ids": [
+          "client.northstar"
+        ],
+        "label": "Ask operator to check stock",
+        "kind": "message_activity",
+        "status": "sender_post_visible",
+        "summary": "Posted M801-S requests Ben to check 170 gsm stock physically. No reply is in this evidence packet.",
+        "observation_ids": [
+          "d1.omar.stock-request"
+        ],
+        "evidence_state": "simulated_observation",
+        "business_object_id": "JP-801",
+        "source_day": 1
+      },
+      {
+        "id": "activity.d1.ben.other-job",
+        "actor_id": "person.ben",
+        "participant_ids": [],
+        "label": "Read reprint work order",
+        "kind": "document_activity",
+        "status": "displayed",
+        "summary": "Work order JP-802 describes 200 replacement labels, no-charge reprint pending a physical colour check. It is unrelated to JP-801 stock.",
+        "observation_ids": [
+          "d1.ben.other-job"
+        ],
+        "evidence_state": "simulated_observation",
+        "business_object_id": "JP-802",
+        "source_day": 1
+      },
+      {
+        "id": "activity.d1.ben.qc-report",
+        "actor_id": "person.ben",
+        "participant_ids": [],
+        "label": "Report physical quality check",
+        "kind": "reported_physical_activity",
+        "status": "reported_only",
+        "summary": "Ben types and posts: I checked the first sheet under the daylight lamp and signed the paper traveller; labels are acceptable. The physical check is not shown.",
+        "observation_ids": [
+          "d1.ben.qc-report"
+        ],
+        "evidence_state": "reported",
+        "business_object_id": "JP-802",
+        "source_day": 1,
+        "execution_observed": false
+      },
+      {
+        "id": "activity.d1.eva.dispatch-board",
+        "actor_id": "person.eva",
+        "participant_ids": [],
+        "label": "Review dispatch board",
+        "kind": "document_activity",
+        "status": "displayed",
+        "summary": "Dispatch row says Packed; carrier field blank. Packed is not carrier collection or customer delivery.",
+        "observation_ids": [
+          "d1.eva.dispatch-board"
+        ],
+        "evidence_state": "simulated_observation",
+        "business_object_id": "JP-802",
+        "source_day": 1
+      },
+      {
+        "id": "activity.d1.noah.quote-copy",
+        "actor_id": "person.noah",
+        "participant_ids": [
+          "client.northstar"
+        ],
+        "label": "Copy quote into draft invoice",
+        "kind": "document_activity",
+        "status": "ui_saved",
+        "summary": "Finance screen shows draft D-801 with £1,680 copied from Q-801 rev2. Draft is saved but not issued or paid.",
+        "observation_ids": [
+          "d1.noah.quote-copy"
+        ],
+        "evidence_state": "simulated_observation",
+        "business_object_id": "JP-801",
+        "source_day": 1
+      },
+      {
+        "id": "activity.d1.noah.baseline",
+        "actor_id": "person.noah",
+        "participant_ids": [],
+        "label": "Review baseline effort report",
+        "kind": "document_activity",
+        "status": "displayed",
+        "summary": "Two comparable baseline jobs JP-790 and JP-791 each needed 12 active handling minutes from finance. Report excludes waiting time. Sample n=2.",
+        "observation_ids": [
+          "d1.noah.baseline"
+        ],
+        "evidence_state": "simulated_observation",
+        "business_object_id": "ALL",
+        "source_day": 1
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge.d1.leah.brief.d1.leah.quote-v1.explicit_continuation",
+        "from": "activity.d1.leah.brief",
+        "to": "activity.d1.leah.quote-v1",
+        "relation": "explicit_continuation",
+        "observation_ids": [
+          "d1.leah.brief",
+          "d1.leah.quote-v1"
+        ],
+        "epistemic_status": "observed_relation"
+      },
+      {
+        "id": "edge.d1.leah.quote-v1.d1.leah.quote-v2.explicit_continuation",
+        "from": "activity.d1.leah.quote-v1",
+        "to": "activity.d1.leah.quote-v2",
+        "relation": "explicit_continuation",
+        "observation_ids": [
+          "d1.leah.quote-v1",
+          "d1.leah.quote-v2"
+        ],
+        "epistemic_status": "observed_relation"
+      },
+      {
+        "id": "edge.d1.leah.design-request.d1.isha.receive-brief.matched_message_handoff",
+        "from": "activity.d1.leah.design-request",
+        "to": "activity.d1.isha.receive-brief",
+        "relation": "matched_message_handoff",
+        "observation_ids": [
+          "d1.leah.design-request",
+          "d1.isha.receive-brief"
+        ],
+        "epistemic_status": "observed_relation"
+      },
+      {
+        "id": "edge.d1.isha.receive-brief.d1.isha.save-proof.explicit_continuation",
+        "from": "activity.d1.isha.receive-brief",
+        "to": "activity.d1.isha.save-proof",
+        "relation": "explicit_continuation",
+        "observation_ids": [
+          "d1.isha.receive-brief",
+          "d1.isha.save-proof"
+        ],
+        "epistemic_status": "observed_relation"
+      },
+      {
+        "id": "edge.d1.ben.other-job.d1.ben.qc-report.explicit_continuation",
+        "from": "activity.d1.ben.other-job",
+        "to": "activity.d1.ben.qc-report",
+        "relation": "explicit_continuation",
+        "observation_ids": [
+          "d1.ben.other-job",
+          "d1.ben.qc-report"
+        ],
+        "epistemic_status": "observed_relation"
+      },
+      {
+        "id": "edge.d1.leah.quote-v2.d1.leah.design-request.observation_sequence_not_causality",
+        "from": "activity.d1.leah.quote-v2",
+        "to": "activity.d1.leah.design-request",
+        "relation": "observation_sequence_not_causality",
+        "observation_ids": [
+          "d1.leah.quote-v2",
+          "d1.leah.design-request"
+        ],
+        "epistemic_status": "observed_relation"
+      },
+      {
+        "id": "edge.d1.isha.save-proof.d1.isha.send-proof.observation_sequence_not_causality",
+        "from": "activity.d1.isha.save-proof",
+        "to": "activity.d1.isha.send-proof",
+        "relation": "observation_sequence_not_causality",
+        "observation_ids": [
+          "d1.isha.save-proof",
+          "d1.isha.send-proof"
+        ],
+        "epistemic_status": "observed_relation"
+      },
+      {
+        "id": "edge.d1.omar.capacity.d1.omar.stock-request.observation_sequence_not_causality",
+        "from": "activity.d1.omar.capacity",
+        "to": "activity.d1.omar.stock-request",
+        "relation": "observation_sequence_not_causality",
+        "observation_ids": [
+          "d1.omar.capacity",
+          "d1.omar.stock-request"
+        ],
+        "epistemic_status": "observed_relation"
+      },
+      {
+        "id": "edge.d1.noah.quote-copy.d1.noah.baseline.observation_sequence_not_causality",
+        "from": "activity.d1.noah.quote-copy",
+        "to": "activity.d1.noah.baseline",
+        "relation": "observation_sequence_not_causality",
+        "observation_ids": [
+          "d1.noah.quote-copy",
+          "d1.noah.baseline"
+        ],
+        "epistemic_status": "observed_relation"
+      }
+    ],
+    "handoffs": [
+      {
+        "id": "handoff.d1.leah.design-request",
+        "message_key": "juniper-team-workspace/jobs/M801-D",
+        "sender_actor_id": "person.leah",
+        "receiver_actor_id": "person.isha",
+        "outgoing_observation_id": "d1.leah.design-request",
+        "receiving_observation_id": "d1.isha.receive-brief",
+        "receipt_observed": true,
+        "first_supported_in_day": 1
+      },
+      {
+        "id": "handoff.d1.isha.send-proof",
+        "message_key": "juniper-team-workspace/jobs/M801-P",
+        "sender_actor_id": "person.isha",
+        "receiver_actor_id": "person.leah",
+        "outgoing_observation_id": "d1.isha.send-proof",
+        "receiving_observation_id": null,
+        "receipt_observed": false,
+        "first_supported_in_day": 1
+      },
+      {
+        "id": "handoff.d1.omar.stock-request",
+        "message_key": "juniper-team-workspace/jobs/M801-S",
+        "sender_actor_id": "person.omar",
+        "receiver_actor_id": "person.ben",
+        "outgoing_observation_id": "d1.omar.stock-request",
+        "receiving_observation_id": null,
+        "receipt_observed": false,
+        "first_supported_in_day": 1
+      }
+    ],
+    "evidence_registry": {
+      "d1.leah.brief": {
+        "source_id": "day-01-leah",
+        "source_type": "simulated_activity_dataset",
+        "synthetic": true,
+        "title": "Review customer brief",
+        "artifact_url": "/simulation/evidence/juniper-loop-20261023/input/day-01-leah.json",
+        "observed_at": "2026-11-02T09:10:00Z",
+        "support_cue": "Northstar Museum requests 600 A5 booklets, delivery Friday. Customer contact Mira is fictional; address mira@northstar.example. No proof is approved yet.",
+        "activity_id": "d1.leah.brief"
+      },
+      "d1.leah.quote-v1": {
+        "source_id": "day-01-leah",
+        "source_type": "simulated_activity_dataset",
+        "synthetic": true,
+        "title": "Save first quote",
+        "artifact_url": "/simulation/evidence/juniper-loop-20261023/input/day-01-leah.json",
+        "observed_at": "2026-11-02T09:23:00Z",
+        "support_cue": "Quote Q-801 revision 1 is visibly saved: 600 booklets, £1,440, 120 gsm stock.",
+        "activity_id": "d1.leah.quote-v1"
+      },
+      "d1.leah.quote-v2": {
+        "source_id": "day-01-leah",
+        "source_type": "simulated_activity_dataset",
+        "synthetic": true,
+        "title": "Save revised quote",
+        "artifact_url": "/simulation/evidence/juniper-loop-20261023/input/day-01-leah.json",
+        "observed_at": "2026-11-02T09:36:00Z",
+        "support_cue": "Quote Q-801 revision 2 is visibly saved: customer now requests 170 gsm, £1,680. Revision 1 remains in history.",
+        "activity_id": "d1.leah.quote-v2"
+      },
+      "d1.leah.design-request": {
+        "source_id": "day-01-leah",
+        "source_type": "simulated_activity_dataset",
+        "synthetic": true,
+        "title": "Send design handoff",
+        "artifact_url": "/simulation/evidence/juniper-loop-20261023/input/day-01-leah.json",
+        "observed_at": "2026-11-02T09:49:00Z",
+        "support_cue": "Posted message M801-D asks Isha for proof v2; includes Q-801 rev2, £1,680 and requested Friday delivery.",
+        "activity_id": "d1.leah.design-request"
+      },
+      "d1.isha.receive-brief": {
+        "source_id": "day-01-isha",
+        "source_type": "simulated_activity_dataset",
+        "synthetic": true,
+        "title": "Read design handoff",
+        "artifact_url": "/simulation/evidence/juniper-loop-20261023/input/day-01-isha.json",
+        "observed_at": "2026-11-02T09:10:00Z",
+        "support_cue": "Isha workspace displays M801-D, requesting proof v2 for the revised 170 gsm quote.",
+        "activity_id": "d1.isha.receive-brief"
+      },
+      "d1.isha.save-proof": {
+        "source_id": "day-01-isha",
+        "source_type": "simulated_activity_dataset",
+        "synthetic": true,
+        "title": "Save proof v2",
+        "artifact_url": "/simulation/evidence/juniper-loop-20261023/input/day-01-isha.json",
+        "observed_at": "2026-11-02T09:23:00Z",
+        "support_cue": "Proof P-801-v2 is visibly saved. Approval cell says Awaiting customer. No approved production file exists.",
+        "activity_id": "d1.isha.save-proof"
+      },
+      "d1.isha.send-proof": {
+        "source_id": "day-01-isha",
+        "source_type": "simulated_activity_dataset",
+        "synthetic": true,
+        "title": "Send proof link to coordinator",
+        "artifact_url": "/simulation/evidence/juniper-loop-20261023/input/day-01-isha.json",
+        "observed_at": "2026-11-02T09:36:00Z",
+        "support_cue": "Message M801-P to Leah contains proof P-801-v2 and asks her to obtain customer approval.",
+        "activity_id": "d1.isha.send-proof"
+      },
+      "d1.omar.capacity": {
+        "source_id": "day-01-omar",
+        "source_type": "simulated_activity_dataset",
+        "synthetic": true,
+        "title": "Review tentative production slot",
+        "artifact_url": "/simulation/evidence/juniper-loop-20261023/input/day-01-omar.json",
+        "observed_at": "2026-11-02T09:10:00Z",
+        "support_cue": "Planner displays tentative Thursday slot; hard prerequisites are current proof approval and physical stock check. The slot is not released.",
+        "activity_id": "d1.omar.capacity"
+      },
+      "d1.omar.stock-request": {
+        "source_id": "day-01-omar",
+        "source_type": "simulated_activity_dataset",
+        "synthetic": true,
+        "title": "Ask operator to check stock",
+        "artifact_url": "/simulation/evidence/juniper-loop-20261023/input/day-01-omar.json",
+        "observed_at": "2026-11-02T09:23:00Z",
+        "support_cue": "Posted M801-S requests Ben to check 170 gsm stock physically. No reply is in this evidence packet.",
+        "activity_id": "d1.omar.stock-request"
+      },
+      "d1.ben.other-job": {
+        "source_id": "day-01-ben",
+        "source_type": "simulated_activity_dataset",
+        "synthetic": true,
+        "title": "Read reprint work order",
+        "artifact_url": "/simulation/evidence/juniper-loop-20261023/input/day-01-ben.json",
+        "observed_at": "2026-11-02T09:10:00Z",
+        "support_cue": "Work order JP-802 describes 200 replacement labels, no-charge reprint pending a physical colour check. It is unrelated to JP-801 stock.",
+        "activity_id": "d1.ben.other-job"
+      },
+      "d1.ben.qc-report": {
+        "source_id": "day-01-ben",
+        "source_type": "simulated_activity_dataset",
+        "synthetic": true,
+        "title": "Report physical quality check",
+        "artifact_url": "/simulation/evidence/juniper-loop-20261023/input/day-01-ben.json",
+        "observed_at": "2026-11-02T09:23:00Z",
+        "support_cue": "Ben types and posts: I checked the first sheet under the daylight lamp and signed the paper traveller; labels are acceptable. The physical check is not shown.",
+        "activity_id": "d1.ben.qc-report"
+      },
+      "d1.eva.dispatch-board": {
+        "source_id": "day-01-eva",
+        "source_type": "simulated_activity_dataset",
+        "synthetic": true,
+        "title": "Review dispatch board",
+        "artifact_url": "/simulation/evidence/juniper-loop-20261023/input/day-01-eva.json",
+        "observed_at": "2026-11-02T09:10:00Z",
+        "support_cue": "Dispatch row says Packed; carrier field blank. Packed is not carrier collection or customer delivery.",
+        "activity_id": "d1.eva.dispatch-board"
+      },
+      "d1.noah.quote-copy": {
+        "source_id": "day-01-noah",
+        "source_type": "simulated_activity_dataset",
+        "synthetic": true,
+        "title": "Copy quote into draft invoice",
+        "artifact_url": "/simulation/evidence/juniper-loop-20261023/input/day-01-noah.json",
+        "observed_at": "2026-11-02T09:10:00Z",
+        "support_cue": "Finance screen shows draft D-801 with £1,680 copied from Q-801 rev2. Draft is saved but not issued or paid.",
+        "activity_id": "d1.noah.quote-copy"
+      },
+      "d1.noah.baseline": {
+        "source_id": "day-01-noah",
+        "source_type": "simulated_activity_dataset",
+        "synthetic": true,
+        "title": "Review baseline effort report",
+        "artifact_url": "/simulation/evidence/juniper-loop-20261023/input/day-01-noah.json",
+        "observed_at": "2026-11-02T09:23:00Z",
+        "support_cue": "Two comparable baseline jobs JP-790 and JP-791 each needed 12 active handling minutes from finance. Report excludes waiting time. Sample n=2.",
+        "activity_id": "d1.noah.baseline"
+      }
+    },
+    "time_semantics": {
+      "observed_at": "Virtual source-state time, not action duration. Source generation time is separate.",
+      "media_time": "No recording exists; no media timestamps invented."
+    },
+    "business_objects": [
+      {
+        "id": "JP-801",
+        "node_ids": [
+          "activity.d1.leah.brief",
+          "activity.d1.leah.quote-v1",
+          "activity.d1.leah.quote-v2",
+          "activity.d1.leah.design-request",
+          "activity.d1.isha.receive-brief",
+          "activity.d1.isha.save-proof",
+          "activity.d1.isha.send-proof",
+          "activity.d1.omar.capacity",
+          "activity.d1.omar.stock-request",
+          "activity.d1.noah.quote-copy"
+        ],
+        "relationship": "Shared displayed business identifier; membership alone does not establish causality."
+      },
+      {
+        "id": "JP-802",
+        "node_ids": [
+          "activity.d1.ben.other-job",
+          "activity.d1.ben.qc-report",
+          "activity.d1.eva.dispatch-board"
+        ],
+        "relationship": "Shared displayed business identifier; membership alone does not establish causality."
+      }
+    ],
+    "current_understanding": [
+      "Leah saves two different quotes before posting a design request. Isha receives that request and saves a proof, but the customer has not approved the current version.",
+      "Omar reserves only a tentative slot and requests a physical stock count. Ben’s separate reprint QC report is not proof that JP-801 stock was checked.",
+      "Noah saves a draft invoice; Eva sees Packed for another job. Neither is evidence of invoice issue, payment, carrier collection or delivery."
+    ],
+    "questions": [
+      {
+        "id": "q.qc",
+        "node": "d1.ben.qc-report",
+        "ask": "What happens between the physical colour check and dispatch, and where is its result handed over?",
+        "ask_whom": "person.ben",
+        "source_ids": [
+          "d1.ben.qc-report",
+          "d1.eva.dispatch-board"
+        ],
+        "state": "open"
+      },
+      {
+        "id": "q.stock",
+        "node": "d1.omar.stock-request",
+        "ask": "Who checks usable stock, and what excludes quarantined material?",
+        "ask_whom": "person.ben",
+        "source_ids": [
+          "d1.omar.stock-request"
+        ],
+        "state": "open"
+      }
+    ],
+    "rules": [],
+    "analysis_provenance": {
+      "author": "primary assistant in this conversation",
+      "method": "authored analysis from synthetic observations, replayed by generic code",
+      "blinded": false,
+      "separate_model_call": false,
+      "automatic_production_analyst": false
+    },
+    "input_limitations": [
+      "Not a blind model benchmark. Scenario author knows the story.",
+      "Cannot test capture, redaction, video extraction or actual automation effectiveness."
+    ],
+    "derived_from": null
+  },
+  "source_root": "/simulation/evidence/juniper-loop-20261023",
+  "change": {
+    "kind": "context_added",
+    "author": "person.ben",
+    "summary": "New question, not sent to an employee."
+  },
+  "updated_at": "2026-10-23T11:53:35.343Z"
+}

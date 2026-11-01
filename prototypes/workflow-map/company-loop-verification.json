@@ -1,0 +1,45 @@
+{
+  "verified_at": "2026-10-23T11:13:37.088Z",
+  "scope": "Local company-map service and UI integration; synthetic published maps, no new recording or collection accuracy evaluation.",
+  "service_checks": {
+    "passed": 7,
+    "command": "npm run company:check"
+  },
+  "browser_checks": {
+    "checks": [
+      "Shared map renders all source nodes",
+      "Attributed answer reaches a second isolated browser",
+      "Answer preserves observed facts and remains pending reconciliation",
+      "Open-ended improvement record is saved in the UI",
+      "Feedback links to its idea and propagates live",
+      "Export pins evidence and record links without authorizing deployment",
+      "Published map updates in place and preserves selection",
+      "History contains all five immutable revisions",
+      "Shared context survives page reload",
+      "Pinned historical preview remains independent of live state",
+      "No browser page errors"
+    ],
+    "count": 11,
+    "errors": []
+  },
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal_overflow": false,
+    "form_rendered": true,
+    "page_errors": []
+  },
+  "build": {
+    "passed": true,
+    "known_warning": "Existing lucide module-level use client directive warnings."
+  },
+  "not_tested": [
+    "Automatic recording ingestion or AI map synthesis",
+    "AI improvement analysis",
+    "Command Center deployment",
+    "Production employee authentication",
+    "Actual adoption or business-benefit telemetry"
+  ]
+}

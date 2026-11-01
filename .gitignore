@@ -1,0 +1,56 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+!.env.vps.example
+.DS_Store
+.playwright-mcp/
+.aevn-company-data/
+
+# Local recorder builds, signed distributions and personal test captures.
+.build/
+.build-*/
+.swiftpm/
+releases/
+screenshots/
+test-artifacts/
+test-reset-backups/
+__pycache__/
+*.pyc
+*.log
+*.dmg
+*.app/
+*.mp4
+*.mov
+*.mkv
+*.zip
+*.pem
+*.p12
+*.key
+**/private/
+.DS_Store
+
+# Evidence archives contain raw captures and private evaluator output. Keep only
+# the selected fictional datasets used by the distributable workflow preview.
+simulation/evidence/*
+!simulation/evidence/oriole-ai-map-20261028/
+simulation/evidence/oriole-ai-map-20261028/*
+!simulation/evidence/oriole-ai-map-20261028/README.md
+!simulation/evidence/oriole-ai-map-20261028/input/
+!simulation/evidence/oriole-ai-map-20261028/maps/
+!simulation/evidence/juniper-loop-20261023/
+simulation/evidence/juniper-loop-20261023/*
+!simulation/evidence/juniper-loop-20261023/README.md
+!simulation/evidence/juniper-loop-20261023/run-summary.json
+!simulation/evidence/juniper-loop-20261023/input/
+!simulation/evidence/juniper-loop-20261023/maps/
+!simulation/evidence/multi-employee-map-20261022/
+simulation/evidence/multi-employee-map-20261022/*
+!simulation/evidence/multi-employee-map-20261022/maps/
+simulation/evidence/multi-employee-map-20261022/maps/*
+!simulation/evidence/multi-employee-map-20261022/maps/workflow.v1.json
+!simulation/evidence/multi-employee-map-20261022/maps/workflow.v2.json
+
+# Hosting checkout contains generated copies of the selected public preview.
+.publish/

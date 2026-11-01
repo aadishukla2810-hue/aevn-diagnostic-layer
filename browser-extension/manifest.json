@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "AEVN Workflow Signals",
+  "version": "0.5.3",
+  "description": "Local sensitive-field masking with frame-aligned geometry and per-site exclusions.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoU/hXH1uQyGJSnK+MQp/Lw1M9TwTX9aoOfVMfEoQJvSAF4W+fUth+fH51c6D+/M8OCdRQ337YhMMJLFU+gUqBueVRw4Qj+56gdLsaAl676ChkIZg0Ohn6gIHXI5EpUXYrqMcG3OkWF/y5owS7O8KQRPRbNhrnfQHLRy9vlut4a+yhsyp/7C0tc+Z8mzfL402GzFLWmcTJt9KaSJatUi6SScBgiMQ/+vQ2/IQkYNbUIQw3TTmRU0xEGUSQxf42rTcH6CuakZUXtowKZKW1k2rereaWYOiD4Lp87JH7ksnT1AsJJIbVKqbc25c2rKRhpNalPZvrbzZGoO6kJE8JYOVhwIDAQAB",
+  "permissions": [
+    "nativeMessaging",
+    "storage",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "signals.js",
+        "generated-privacy-rules.js",
+        "site-policy.js",
+        "masking.js"
+      ],
+      "matches": [
+        "https://*/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "AEVN site exclusions",
+    "default_popup": "popup.html"
+  }
+}

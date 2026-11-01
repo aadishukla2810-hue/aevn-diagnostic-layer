@@ -1,0 +1,31 @@
+{
+  "source_id": "day-01-eva",
+  "source_type": "simulated_activity_dataset",
+  "synthetic": true,
+  "recording_media_exists": false,
+  "actor_id": "person.eva",
+  "day": 1,
+  "observations": [
+    {
+      "id": "d1.eva.dispatch-board",
+      "day": 1,
+      "actor_id": "person.eva",
+      "source_id": "day-01-eva",
+      "business_object_id": "JP-802",
+      "observed_at": "2026-11-02T09:10:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Review dispatch board",
+      "description": "Dispatch row says Packed; carrier field blank. Packed is not carrier collection or customer delivery.",
+      "status": "displayed",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials."
+    }
+  ],
+  "coverage": {
+    "method": "authored synthetic states, no frame inspection",
+    "omitted_activity": "Not a full working day; no idle or unseen activity inferred."
+  }
+}

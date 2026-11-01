@@ -1,0 +1,14 @@
+{
+  "schema": "aevn.simulation.v1",
+  "id": "handoff-smoke",
+  "company": "Northline Test Supplies",
+  "durationSeconds": 600,
+  "employees": [
+    {"id":"sales","name":"Sam","role":"Sales coordinator","instructions":"Read the order and send a clear handoff to warehouse through Team inbox. Calculate the order subtotal and record it in your work notes. Do not invent stock availability. This is a short technical smoke test, not a realistic business benchmark."},
+    {"id":"warehouse","name":"Wren","role":"Warehouse coordinator","instructions":"Read your inbox and the stock sheet. Reply to sales with what can ship and any clarification needed. Save your dispatch plan in Work notes. Use only what you can actually see."}
+  ],
+  "documents": [
+    {"id":"order","title":"Order NL-1042","text":"Fictional customer: Fieldworks. Requested: 12 blue brackets at $8 each and 6 hinges at $5 each. Delivery requested Friday. Ask warehouse to confirm stock before committing.","readers":["sales"]},
+    {"id":"stock","title":"Warehouse count","text":"Blue brackets: 9 available. Hinges: 20 available. Next bracket delivery has not been confirmed. Do not promise a delivery date without confirmation.","readers":["warehouse"]}
+  ]
+}

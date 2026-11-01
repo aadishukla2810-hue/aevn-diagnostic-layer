@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AEVN site controls</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { width: 310px; margin: 0; padding: 22px; font: 13px -apple-system, BlinkMacSystemFont, sans-serif; color: #f1f1f2; background: #18181a; }
+    h1 { margin: 0 0 20px; font-size: 10px; letter-spacing: .08em; font-weight: 500; color: #a1a1a8; text-transform: uppercase; }
+    p { line-height: 1.65; color: #a1a1a8; }
+    #site { overflow-wrap: anywhere; color: #f1f1f2; font-weight: 500; font-size: 16px; }
+    button { width: 100%; padding: 11px; border: 1px solid #ffffff26; border-radius: 9px; color: #eeeef1; background: linear-gradient(#303033,#222225); box-shadow: 0 5px 14px #0004; font: inherit; font-weight: 500; cursor: pointer; }
+    button { border-color: transparent; background: linear-gradient(#303033,#222225) padding-box, linear-gradient(140deg,#ffffff30,#ffffff0c 60%,#ffffff20) border-box; transition: filter .25s, transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s; }
+    button:hover { filter: brightness(1.18); transform: translateY(-1px); box-shadow: 0 8px 18px #0004; } button:active { transform: translateY(1px) scale(.99); } button:focus-visible { outline: 1px solid #b4b4c0; outline-offset: 3px; }
+    body { animation: arrive .3s cubic-bezier(.22,1,.36,1) both; }
+    h1 { background: linear-gradient(120deg,#ededf5,#8b8ba2); color: transparent; background-clip: text; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    @media(min-resolution:2dppx) { button { border-width: .5px; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation: none !important; transition: none !important; } button:hover,button:active { transform: none; } }
+    button:disabled { opacity: .4; cursor: default; }
+    small { display: block; margin-top: 18px; padding-top: 16px; border-top: 1px solid #ffffff12; color: #95959f; font-size: 11px; line-height: 1.65; }
+  </style>
+</head>
+<body>
+  <h1>AEVN / Browser protection</h1>
+  <div id="site">Checking this site…</div>
+  <p id="status">Checking recorder…</p>
+  <button id="toggle" disabled>Don't record this site</button>
+  <small>Work sites are included by default during recording. You can exclude this site here. Sensitive fields are masked locally before video is saved.</small>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

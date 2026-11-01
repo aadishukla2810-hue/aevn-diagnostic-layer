@@ -1,0 +1,61 @@
+{
+  "source_id": "day-04-leah",
+  "source_type": "simulated_activity_dataset",
+  "synthetic": true,
+  "recording_media_exists": false,
+  "actor_id": "person.leah",
+  "day": 4,
+  "observations": [
+    {
+      "id": "d4.leah.wrong-delivered",
+      "day": 4,
+      "actor_id": "person.leah",
+      "source_id": "day-04-leah",
+      "business_object_id": "JP-801",
+      "observed_at": "2026-11-05T09:10:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Read mistaken delivery update",
+      "description": "Leah posts customer update saying Delivered after reading C801 booked. Customer asks why nothing has arrived. Delivery is disputed, not established.",
+      "status": "displayed",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "participant_ids": [
+        "client.northstar"
+      ]
+    },
+    {
+      "id": "d4.leah.rule-report",
+      "day": 4,
+      "actor_id": "person.leah",
+      "source_id": "day-04-leah",
+      "business_object_id": "ALL",
+      "observed_at": "2026-11-05T15:00:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Read future commercial approval rule",
+      "description": "Finance lead Noah announces: effective 6 November, quotes up to £2,000 can be approved by the client coordinator; above £2,000 require finance. Current rule requires finance above £1,000. No retrospective approval is intended.",
+      "status": "reported_only",
+      "kind": "reported_context",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "execution_observed": false,
+      "policy_report": {
+        "rule_id": "commercial-approval",
+        "old_threshold_gbp": 1000,
+        "new_threshold_gbp": 2000,
+        "reported_at": "2026-11-05T15:00:00Z",
+        "effective_at": "2026-11-06T09:00:00Z",
+        "attributed_to": "person.noah",
+        "independently_confirmed": false
+      }
+    }
+  ],
+  "coverage": {
+    "method": "authored synthetic states, no frame inspection",
+    "omitted_activity": "Not a full working day; no idle or unseen activity inferred."
+  }
+}

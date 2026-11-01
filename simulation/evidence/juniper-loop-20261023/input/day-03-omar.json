@@ -1,0 +1,37 @@
+{
+  "source_id": "day-03-omar",
+  "source_type": "simulated_activity_dataset",
+  "synthetic": true,
+  "recording_media_exists": false,
+  "actor_id": "person.omar",
+  "day": 3,
+  "observations": [
+    {
+      "id": "d3.omar.receive-auto",
+      "day": 3,
+      "actor_id": "person.omar",
+      "source_id": "day-03-omar",
+      "business_object_id": "JP-801",
+      "observed_at": "2026-11-04T09:10:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Read simulated production handoff",
+      "description": "Planner displays matched-current-proof handoff from assumed A1. Omar manually checks stock quality release before saving Released.",
+      "status": "ui_saved",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "continues_observation_id": "d2.omar.hold",
+      "assumed_automation": "A1",
+      "real_deployment": false,
+      "participant_ids": [
+        "client.northstar"
+      ]
+    }
+  ],
+  "coverage": {
+    "method": "authored synthetic states, no frame inspection",
+    "omitted_activity": "Not a full working day; no idle or unseen activity inferred."
+  }
+}

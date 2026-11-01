@@ -1,0 +1,33 @@
+// Generated from privacy-rules/rules.json. Run node scripts/generate-privacy-rules.mjs.
+export const PRIVACY_RULE_VERSION = 2;
+export const FIELD_RULES = Object.freeze([
+  Object.freeze({ id: "C01.password", pattern: new RegExp("\\b(?:password|passwd|passcode|pwd)\\b", 'i') }),
+  Object.freeze({ id: "C01.credential", pattern: new RegExp("\\bcredential(?:s)?\\b", 'i') }),
+  Object.freeze({ id: "C03.passphrase", pattern: new RegExp("\\b(?:passphrase|master[ _-]?password)\\b", 'i') }),
+  Object.freeze({ id: "C04.otp", pattern: new RegExp("\\b(?:one[ _-]?time[ _-]?(?:code|password)|verification[ _-]?code|authenticator[ _-]?code|otp|2fa[ _-]?code|mfa[ _-]?code)\\b", 'i') }),
+  Object.freeze({ id: "C04.security-code", pattern: new RegExp("\\bsecurity[ _-]?code\\b", 'i') }),
+  Object.freeze({ id: "C06.recovery", pattern: new RegExp("\\b(?:recovery|backup)[ _-]?(?:code|phrase|key)\\b", 'i') }),
+  Object.freeze({ id: "C07.seed", pattern: new RegExp("\\b(?:seed[ _-]?phrase|mnemonic|authenticator[ _-]?secret)\\b", 'i') }),
+  Object.freeze({ id: "C08.api-key", pattern: new RegExp("\\b(?:api[ _-]?(?:key|token)|access[ _-]?key|secret[ _-]?key)\\b", 'i') }),
+  Object.freeze({ id: "C09.oauth", pattern: new RegExp("\\b(?:access|refresh|oauth)[ _-]?token\\b", 'i') }),
+  Object.freeze({ id: "C10.session", pattern: new RegExp("\\b(?:session[ _-]?(?:cookie|token|secret)|bearer[ _-]?token)\\b", 'i') }),
+  Object.freeze({ id: "C13.private-key", pattern: new RegExp("\\b(?:private[ _-]?key|ssh[ _-]?key)\\b", 'i') }),
+  Object.freeze({ id: "C16.webhook", pattern: new RegExp("\\bwebhook[ _-]?(?:secret|signing[ _-]?key)\\b", 'i') }),
+  Object.freeze({ id: "C17.signing", pattern: new RegExp("\\b(?:encryption|signing)[ _-]?key\\b", 'i') }),
+  Object.freeze({ id: "C18.client-secret", pattern: new RegExp("\\b(?:client[ _-]?secret|service[ _-]?account[ _-]?key)\\b", 'i') }),
+  Object.freeze({ id: "C18.secret-field", pattern: new RegExp("\\bsecret\\b", 'i') }),
+  Object.freeze({ id: "C20.reset", pattern: new RegExp("\\b(?:reset|invite)[ _-]?(?:token|code|link)\\b", 'i') }),
+  Object.freeze({ id: "C21.device-recovery", pattern: new RegExp("\\bdevice[ _-]?(?:recovery|enrollment)[ _-]?key\\b", 'i') }),
+  Object.freeze({ id: "C22.security-answer", pattern: new RegExp("\\bsecurity[ _-]?(?:answer|question)\\b", 'i') }),
+  Object.freeze({ id: "F01.card-number", pattern: new RegExp("\\b(?:credit[ _-]?card|debit[ _-]?card|card[ _-]?number|payment[ _-]?card)\\b", 'i') }),
+  Object.freeze({ id: "F02.card-code", pattern: new RegExp("\\b(?:cvv|cvc|cid|card[ _-]?security[ _-]?code)\\b", 'i') }),
+  Object.freeze({ id: "F05.bank-account", pattern: new RegExp("\\b(?:bank[ _-]?account|beneficiary[ _-]?account)\\b", 'i') }),
+  Object.freeze({ id: "F06.routing", pattern: new RegExp("\\b(?:routing[ _-]?number|sort[ _-]?code|transit[ _-]?number)\\b", 'i') }),
+  Object.freeze({ id: "F07.iban", pattern: new RegExp("\\biban\\b", 'i') }),
+  Object.freeze({ id: "F11.tax-id", pattern: new RegExp("\\b(?:ssn|social[ _-]?security[ _-]?number|tax[ _-]?(?:id|identification[ _-]?number))\\b", 'i') }),
+  Object.freeze({ id: "P01.national-id", pattern: new RegExp("\\b(?:national[ _-]?id|identity[ _-]?(?:card|number))\\b", 'i') }),
+  Object.freeze({ id: "P04.aadhaar", pattern: new RegExp("\\b(?:aadhaar|aadhar|uidai)(?:[ _-]?(?:number|no\\.?|id))?\\b", 'i') }),
+  Object.freeze({ id: "P05.phone", pattern: new RegExp("\\b(?:mobile|cell(?:ular)?|telephone|phone)[ _-]?(?:number|no\\.?)\\b|\\bcontact[ _-]?(?:number|phone)\\b", 'i') }),
+  Object.freeze({ id: "P02.passport", pattern: new RegExp("\\bpassport[ _-]?(?:number|no)\\b", 'i') }),
+  Object.freeze({ id: "P03.license", pattern: new RegExp("\\b(?:driver|driving)[ _-]?licen[cs]e[ _-]?(?:number|no)\\b", 'i') })
+]);

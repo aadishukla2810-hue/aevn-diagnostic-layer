@@ -1,0 +1,36 @@
+{
+  "name": "aevn-diagnostic-onboarding",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "company:check": "node --test scripts/company-map.test.mjs",
+    "map:activity": "node scripts/map-activity.mjs",
+    "map:check": "node --test scripts/activity-map.test.mjs scripts/company-map.test.mjs",
+    "simulation:loop": "node simulation/scenarios/juniper-print-20261023/run.mjs",
+    "simulation:loop:check": "node simulation/scenarios/juniper-print-20261023/evaluate.mjs",
+    "dev": "node --env-file-if-exists=.env.local server.mjs",
+    "build": "vite build && node scripts/package-workflow-preview.mjs",
+    "start": "NODE_ENV=production node --env-file-if-exists=.env.local server.mjs",
+    "preview": "vite preview",
+    "observer:build": "cd observer-macos && ./build-release.sh",
+    "observer:doctor": "cd observer-macos && .build/release/aevn-observer doctor",
+    "observer:test": "cd observer-macos && .build/release/aevn-observer record --minutes 3",
+    "observer:extract": "cd observer-macos && .build/release/aevn-observer extract",
+    "workflow:create": "node scripts/workflow-files.mjs create",
+    "workflow:render": "node scripts/workflow-files.mjs render",
+    "workflow:check": "node --test scripts/workflow-files.test.mjs scripts/workflow-evaluate.test.mjs",
+    "browser:check": "node scripts/generate-privacy-rules.mjs --check && node --test browser-extension/*.test.mjs privacy-rules/*.test.mjs",
+    "workflow:evaluate": "node scripts/workflow-evaluate.mjs",
+    "brain:benchmark": "node scripts/workflow-brain-benchmark.mjs",
+    "ux:check": "node --test scripts/recorder-state.test.mjs"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "lucide-react": "latest",
+    "vite": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {}
+}

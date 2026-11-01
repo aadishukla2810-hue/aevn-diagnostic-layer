@@ -1,0 +1,39 @@
+{
+  "verified_at": "2026-10-23T12:36:49.397Z",
+  "scope": "Free card positioning and rotation; browser-local presentation only.",
+  "interaction_checks": {
+    "checks": [
+      "Mouse drag places the card correctly at the current zoom",
+      "Card width stays exactly 225 CSS pixels",
+      "Temporary drag tilt settles back after release",
+      "Dragging never opens the details panel",
+      "Connected paths follow the moved card",
+      "Alt-drag freely rotates around the card center without moving it",
+      "Connection endpoint remains attached to the rotated card boundary",
+      "Position and deliberate rotation survive reload",
+      "Focused cards can be moved with the keyboard",
+      "Individual employee view has its own layout",
+      "Switching back preserves the connected-map layout",
+      "Reset restores the original layout and rotation",
+      "Dragging stays accurate after changing zoom",
+      "Rotation toggle provides rotation without a modifier key",
+      "Escape cancels a drag without saving its unfinished position",
+      "Reduced motion removes incidental tilt while preserving movement",
+      "Layout edits never change evidence or shared map state",
+      "No browser errors"
+    ],
+    "count": 18,
+    "errors": []
+  },
+  "existing_simulation_browser_checks_passed": 18,
+  "build_passed": true,
+  "card_width_css_pixels": 225,
+  "additional_visual_check": {
+    "in_motion_tilt_degrees": 1.5948190956161474,
+    "deliberate_keyboard_rotation_degrees": 10
+  },
+  "limitations": [
+    "Layouts are saved per map and view in this browser, not shared to other users.",
+    "No workflow evidence, relationships or source files are modified."
+  ]
+}

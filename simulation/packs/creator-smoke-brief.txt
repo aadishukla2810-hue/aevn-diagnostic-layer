@@ -1,0 +1,7 @@
+Create a small fictional purchasing-to-receiving simulation for two employees.
+Ground one operational detail in a public first-party article or documentation page you actually read, with a source URL.
+Use the available document, inbox and notes app. Keep each role to 2-4 minutes of UI work, with a 600-second technical ceiling.
+Give each role only the information it would normally possess. Include one genuine uncertainty that should be communicated rather than guessed, and ordinary successful work as well.
+Use synthetic organizations, amounts and item references. No personal information or credentials.
+Keep the expected answers and evaluation criteria in the separate private evaluation, not the execution pack.
+This verifies the creator's output contract; it is not a realistic full-day benchmark.

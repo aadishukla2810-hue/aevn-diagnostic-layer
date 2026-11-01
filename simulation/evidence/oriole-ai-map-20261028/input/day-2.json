@@ -1,0 +1,218 @@
+{
+  "packets": [
+    {
+      "source_id": "day-2-nadia",
+      "actor_id": "person.nadia",
+      "synthetic": true,
+      "recording_media_exists": false,
+      "coverage": {
+        "scope": "Selected displayed states and attributed reports; no unseen work inferred."
+      },
+      "observations": [
+        {
+          "id": "n.pickup-receive",
+          "source_id": "day-2-nadia",
+          "actor_id": "person.nadia",
+          "observed_at": "2026-11-03T09:32:00Z",
+          "activity": "Read dispatch request",
+          "description": "Nadia opens dispatch-desk / collection Q-52 from Felix, asking which probes are released. It is not the lab quality-review message.",
+          "evidence_state": "observed",
+          "synthetic": true,
+          "business_object_id": "OC-472",
+          "message": {
+            "namespace": "dispatch-desk",
+            "channel": "collection",
+            "id": "Q-52",
+            "direction": "incoming",
+            "counterpart_actor_id": "person.felix"
+          }
+        },
+        {
+          "id": "n.release-send",
+          "source_id": "day-2-nadia",
+          "actor_id": "person.nadia",
+          "observed_at": "2026-11-03T09:40:00Z",
+          "activity": "Send partial release to dispatch",
+          "description": "Message REL-8 to Felix names QA-472-A and says release 47A only; keep 47B on hold.",
+          "evidence_state": "observed",
+          "synthetic": true,
+          "business_object_id": "OC-472",
+          "message": {
+            "namespace": "dispatch-desk",
+            "channel": "release",
+            "id": "REL-8",
+            "direction": "outgoing",
+            "counterpart_actor_id": "person.felix"
+          }
+        },
+        {
+          "id": "n.correction",
+          "source_id": "day-2-nadia",
+          "actor_id": "person.nadia",
+          "observed_at": "2026-11-03T14:35:00Z",
+          "activity": "View corrected customer message",
+          "description": "Nadia sends Ruth a correction: the earlier both-ready email was premature; 47A was collected according to Dispatch, while 47B still awaits quality release after retest. No customer reply confirming receipt is shown.",
+          "evidence_state": "observed",
+          "synthetic": true,
+          "business_object_id": "OC-472",
+          "participant_ids": [
+            "client.kestrel"
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "day-2-mateo",
+      "actor_id": "person.mateo",
+      "synthetic": true,
+      "recording_media_exists": false,
+      "coverage": {
+        "scope": "Selected displayed states and attributed reports; no unseen work inferred."
+      },
+      "observations": [
+        {
+          "id": "m.paper-report",
+          "source_id": "day-2-mateo",
+          "actor_id": "person.mateo",
+          "observed_at": "2026-11-03T09:25:00Z",
+          "activity": "Read technician explanation",
+          "description": "Mateo writes: I check the temperature on a paper bench sheet before entering results, and attach the signed sheet after the run. This explains the process, but the note is not direct footage of a paper check for either probe.",
+          "evidence_state": "reported",
+          "synthetic": true,
+          "business_object_id": "OC-472",
+          "execution_observed": false,
+          "kind": "reported_physical_activity"
+        },
+        {
+          "id": "m.retest",
+          "source_id": "day-2-mateo",
+          "actor_id": "person.mateo",
+          "observed_at": "2026-11-03T11:10:00Z",
+          "activity": "View new retest result",
+          "description": "OC-472-R2 is saved. The new 47B reading now meets tolerance. Its review status is Ready for quality review, not Approved. There is no subsequent quality-release record for 47B in this packet.",
+          "evidence_state": "observed",
+          "synthetic": true,
+          "business_object_id": "OC-472"
+        }
+      ]
+    },
+    {
+      "source_id": "day-2-lin",
+      "actor_id": "person.lin",
+      "synthetic": true,
+      "recording_media_exists": false,
+      "coverage": {
+        "scope": "Selected displayed states and attributed reports; no unseen work inferred."
+      },
+      "observations": [
+        {
+          "id": "l.quality-receive",
+          "source_id": "day-2-lin",
+          "actor_id": "person.lin",
+          "observed_at": "2026-11-03T08:40:00Z",
+          "activity": "Read the lab review request",
+          "description": "Lin opens quality-lab / review message Q-52 from Mateo, linked to OC-472-R1. This is the receiving-side evidence for the earlier lab request.",
+          "evidence_state": "observed",
+          "synthetic": true,
+          "business_object_id": "OC-472",
+          "message": {
+            "namespace": "quality-lab",
+            "channel": "review",
+            "id": "Q-52",
+            "direction": "incoming",
+            "counterpart_actor_id": "person.mateo"
+          }
+        },
+        {
+          "id": "l.release-a",
+          "source_id": "day-2-lin",
+          "actor_id": "person.lin",
+          "observed_at": "2026-11-03T09:15:00Z",
+          "activity": "View signed release for one probe",
+          "description": "QA-472-A is signed Approved for probe 47A only. OC-472 probe 47B is explicitly Hold — retest required. The approval does not release the whole job.",
+          "evidence_state": "observed",
+          "synthetic": true,
+          "business_object_id": "OC-472"
+        },
+        {
+          "id": "l.future-rule",
+          "source_id": "day-2-lin",
+          "actor_id": "person.lin",
+          "observed_at": "2026-11-03T11:25:00Z",
+          "activity": "Read future policy notice",
+          "description": "A quality policy page states: from 9 November, all single-probe releases require a second reviewer. The current virtual date is 3 November. No source says the future rule applied retrospectively.",
+          "evidence_state": "observed",
+          "synthetic": true,
+          "business_object_id": "policy.release-review"
+        }
+      ]
+    },
+    {
+      "source_id": "day-2-felix",
+      "actor_id": "person.felix",
+      "synthetic": true,
+      "recording_media_exists": false,
+      "coverage": {
+        "scope": "Selected displayed states and attributed reports; no unseen work inferred."
+      },
+      "observations": [
+        {
+          "id": "f.release-receive",
+          "source_id": "day-2-felix",
+          "actor_id": "person.felix",
+          "observed_at": "2026-11-03T09:46:00Z",
+          "activity": "Read partial-release instruction",
+          "description": "Felix reads REL-8 from Nadia: release only 47A, while 47B remains on hold.",
+          "evidence_state": "observed",
+          "synthetic": true,
+          "business_object_id": "OC-472",
+          "message": {
+            "namespace": "dispatch-desk",
+            "channel": "release",
+            "id": "REL-8",
+            "direction": "incoming",
+            "counterpart_actor_id": "person.nadia"
+          }
+        },
+        {
+          "id": "f.handover-report",
+          "source_id": "day-2-felix",
+          "actor_id": "person.felix",
+          "observed_at": "2026-11-03T14:05:00Z",
+          "activity": "View entered handover note",
+          "description": "Felix’s dispatch record says Ruth collected probe 47A and signed the dock sheet. It lists 47B as Held. The physical exchange is reported by the record, not directly filmed; no receiving-side customer acknowledgment is supplied.",
+          "evidence_state": "reported",
+          "synthetic": true,
+          "business_object_id": "OC-472",
+          "execution_observed": false,
+          "kind": "reported_physical_activity",
+          "participant_ids": [
+            "client.kestrel"
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "day-2-sana",
+      "actor_id": "person.sana",
+      "synthetic": true,
+      "recording_media_exists": false,
+      "coverage": {
+        "scope": "Selected displayed states and attributed reports; no unseen work inferred."
+      },
+      "observations": [
+        {
+          "id": "s.sent",
+          "source_id": "day-2-sana",
+          "actor_id": "person.sana",
+          "observed_at": "2026-11-03T14:20:00Z",
+          "activity": "View revised invoice sent receipt",
+          "description": "INV-472 revision 2 is marked Sent and bills 47A only. Revision 1 remains in history as a draft for both probes. The paid field is blank.",
+          "evidence_state": "observed",
+          "synthetic": true,
+          "business_object_id": "OC-472"
+        }
+      ]
+    }
+  ]
+}

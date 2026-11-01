@@ -1,0 +1,59 @@
+{
+  "source_id": "day-03-noah",
+  "source_type": "simulated_activity_dataset",
+  "synthetic": true,
+  "recording_media_exists": false,
+  "actor_id": "person.noah",
+  "day": 3,
+  "observations": [
+    {
+      "id": "d3.noah.draft-pilot",
+      "day": 3,
+      "actor_id": "person.noah",
+      "source_id": "day-03-noah",
+      "business_object_id": "JP-804",
+      "observed_at": "2026-11-04T09:10:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Review assumed invoice drafting pilot",
+      "description": "Roleplay A2 creates draft D-804 from current quote Q-804. Noah checks VAT and customer entity and saves corrected draft. No auto-send.",
+      "status": "ui_saved",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "assumed_automation": "A2",
+      "real_deployment": false
+    },
+    {
+      "id": "d3.noah.pilot-measure",
+      "day": 3,
+      "actor_id": "person.noah",
+      "source_id": "day-03-noah",
+      "business_object_id": "ALL",
+      "observed_at": "2026-11-04T09:23:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Review pilot effort report",
+      "description": "Pilot invoice cases JP-803 and JP-804 each took 4 active handling minutes according to the simulated effort report. n=2; different cases from baseline; not causal proof.",
+      "status": "displayed",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "measurements": {
+        "metric": "invoice_draft_active_minutes",
+        "cases": {
+          "JP-803": 4,
+          "JP-804": 4
+        },
+        "period": "day 3 pilot",
+        "synthetic": true
+      }
+    }
+  ],
+  "coverage": {
+    "method": "authored synthetic states, no frame inspection",
+    "omitted_activity": "Not a full working day; no idle or unseen activity inferred."
+  }
+}

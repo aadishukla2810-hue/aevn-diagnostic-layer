@@ -1,0 +1,8 @@
+{
+  "status": "evaluated_not_accepted",
+  "guide_sha256": "c7115b0e0c2ff4d7fb026eb00ee4fa4b4796fbb7727bc6c3a76514b1394fea9b",
+  "test": "../../evidence/collection-long-v2-20261017/README.md",
+  "score": 8.269841269841269,
+  "accepted_baseline_remains": "../v4-20261017",
+  "scope": "Working rulebook contains candidate edits; accepted v4 reference and its scores remain unchanged. No production extraction-pipeline promotion is claimed."
+}

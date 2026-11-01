@@ -1,0 +1,6 @@
+interface:
+  display_name: "Recording Data Collection"
+  short_description: "Collect timestamped recording evidence for agent review"
+  default_prompt: "Use $recording-data-collection to extract evidence-backed activity records from these recordings and hand off consistent JSON, Markdown, and inspection coverage."
+policy:
+  allow_implicit_invocation: true

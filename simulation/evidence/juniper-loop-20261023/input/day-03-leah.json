@@ -1,0 +1,75 @@
+{
+  "source_id": "day-03-leah",
+  "source_type": "simulated_activity_dataset",
+  "synthetic": true,
+  "recording_media_exists": false,
+  "actor_id": "person.leah",
+  "day": 3,
+  "observations": [
+    {
+      "id": "d3.leah.pilot-on",
+      "day": 3,
+      "actor_id": "person.leah",
+      "source_id": "day-03-leah",
+      "business_object_id": "ALL",
+      "observed_at": "2026-11-04T09:10:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Read pilot activation notice",
+      "description": "Roleplay notice: assumed pilot A1 proof handoff is enabled in simulation only. Current-version approval is mandatory. Operator retains final release.",
+      "status": "displayed",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "assumed_automation": "A1",
+      "real_deployment": false
+    },
+    {
+      "id": "d3.leah.current-approval",
+      "day": 3,
+      "actor_id": "person.leah",
+      "source_id": "day-03-leah",
+      "business_object_id": "JP-801",
+      "observed_at": "2026-11-04T09:23:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Read explicit current proof approval",
+      "description": "Customer message explicitly approves P-801-v2. This is an approval message; it does not mean printing is complete.",
+      "status": "displayed",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "participant_ids": [
+        "client.northstar"
+      ]
+    },
+    {
+      "id": "d3.leah.feedback",
+      "day": 3,
+      "actor_id": "person.leah",
+      "source_id": "day-03-leah",
+      "business_object_id": "ALL",
+      "observed_at": "2026-11-04T09:36:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Give pilot feedback",
+      "description": "Leah says proof handoff looks useful but the status Matched confused me; please label it Approval matched, waiting for planner release.",
+      "status": "reported_only",
+      "kind": "reported_context",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "execution_observed": false,
+      "feedback": {
+        "subject": "A1",
+        "verbatim": "Useful, but Matched confused me. Label it Approval matched, waiting for planner release."
+      }
+    }
+  ],
+  "coverage": {
+    "method": "authored synthetic states, no frame inspection",
+    "omitted_activity": "Not a full working day; no idle or unseen activity inferred."
+  }
+}

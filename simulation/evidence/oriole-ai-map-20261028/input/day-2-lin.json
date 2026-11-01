@@ -1,0 +1,51 @@
+{
+  "source_id": "day-2-lin",
+  "actor_id": "person.lin",
+  "synthetic": true,
+  "recording_media_exists": false,
+  "coverage": {
+    "scope": "Selected displayed states and attributed reports; no unseen work inferred."
+  },
+  "observations": [
+    {
+      "id": "l.quality-receive",
+      "source_id": "day-2-lin",
+      "actor_id": "person.lin",
+      "observed_at": "2026-11-03T08:40:00Z",
+      "activity": "Read the lab review request",
+      "description": "Lin opens quality-lab / review message Q-52 from Mateo, linked to OC-472-R1. This is the receiving-side evidence for the earlier lab request.",
+      "evidence_state": "observed",
+      "synthetic": true,
+      "business_object_id": "OC-472",
+      "message": {
+        "namespace": "quality-lab",
+        "channel": "review",
+        "id": "Q-52",
+        "direction": "incoming",
+        "counterpart_actor_id": "person.mateo"
+      }
+    },
+    {
+      "id": "l.release-a",
+      "source_id": "day-2-lin",
+      "actor_id": "person.lin",
+      "observed_at": "2026-11-03T09:15:00Z",
+      "activity": "View signed release for one probe",
+      "description": "QA-472-A is signed Approved for probe 47A only. OC-472 probe 47B is explicitly Hold — retest required. The approval does not release the whole job.",
+      "evidence_state": "observed",
+      "synthetic": true,
+      "business_object_id": "OC-472"
+    },
+    {
+      "id": "l.future-rule",
+      "source_id": "day-2-lin",
+      "actor_id": "person.lin",
+      "observed_at": "2026-11-03T11:25:00Z",
+      "activity": "Read future policy notice",
+      "description": "A quality policy page states: from 9 November, all single-probe releases require a second reviewer. The current virtual date is 3 November. No source says the future rule applied retrospectively.",
+      "evidence_state": "observed",
+      "synthetic": true,
+      "business_object_id": "policy.release-review"
+    }
+  ]
+}

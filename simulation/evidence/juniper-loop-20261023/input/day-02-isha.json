@@ -1,0 +1,41 @@
+{
+  "source_id": "day-02-isha",
+  "source_type": "simulated_activity_dataset",
+  "synthetic": true,
+  "recording_media_exists": false,
+  "actor_id": "person.isha",
+  "day": 2,
+  "observations": [
+    {
+      "id": "d2.isha.correction",
+      "day": 2,
+      "actor_id": "person.isha",
+      "source_id": "day-02-isha",
+      "business_object_id": "JP-801",
+      "observed_at": "2026-11-03T09:10:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Clarify proof mismatch",
+      "description": "Posted M801-C: the approval belongs to v1; please obtain explicit approval of v2. No customer v2 approval is displayed.",
+      "status": "sender_post_visible",
+      "kind": "message_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "message": {
+        "namespace": "juniper-team-workspace",
+        "channel": "jobs",
+        "id": "M801-C",
+        "direction": "outgoing",
+        "counterpart_actor_id": "person.leah"
+      },
+      "participant_ids": [
+        "client.northstar"
+      ]
+    }
+  ],
+  "coverage": {
+    "method": "authored synthetic states, no frame inspection",
+    "omitted_activity": "Not a full working day; no idle or unseen activity inferred."
+  }
+}

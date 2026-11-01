@@ -1,0 +1,35 @@
+{
+  "source_id": "day-05-eva",
+  "source_type": "simulated_activity_dataset",
+  "synthetic": true,
+  "recording_media_exists": false,
+  "actor_id": "person.eva",
+  "day": 5,
+  "observations": [
+    {
+      "id": "d5.eva.delivery-open",
+      "day": 5,
+      "actor_id": "person.eva",
+      "source_id": "day-05-eva",
+      "business_object_id": "JP-801",
+      "observed_at": "2026-11-06T09:10:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Read final tracking state",
+      "description": "Carrier tracking still says In transit. Customer delivery and satisfaction are unknown.",
+      "status": "displayed",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "continues_observation_id": "d4.eva.correct-delivery",
+      "participant_ids": [
+        "client.northstar"
+      ]
+    }
+  ],
+  "coverage": {
+    "method": "authored synthetic states, no frame inspection",
+    "omitted_activity": "Not a full working day; no idle or unseen activity inferred."
+  }
+}

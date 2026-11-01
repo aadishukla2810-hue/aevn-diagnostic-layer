@@ -1,0 +1,90 @@
+{
+  "source_id": "day-04-noah",
+  "source_type": "simulated_activity_dataset",
+  "synthetic": true,
+  "recording_media_exists": false,
+  "actor_id": "person.noah",
+  "day": 4,
+  "observations": [
+    {
+      "id": "d4.noah.duplicate-failure",
+      "day": 4,
+      "actor_id": "person.noah",
+      "source_id": "day-04-noah",
+      "business_object_id": "JP-804",
+      "observed_at": "2026-11-05T09:10:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Inspect duplicate simulated draft",
+      "description": "A2 retries quote event Q804-E1 without effective deduplication; two drafts D-804 and D-804-copy are visible. Neither is issued or paid.",
+      "status": "displayed",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "assumed_automation": "A2",
+      "real_deployment": false,
+      "automation_events": [
+        {
+          "id": "Q804-E1:first",
+          "outcome": "draft_created",
+          "case": "JP-804"
+        },
+        {
+          "id": "Q804-E1:retry",
+          "outcome": "duplicate_draft_created",
+          "case": "JP-804"
+        }
+      ]
+    },
+    {
+      "id": "d4.noah.pause-pilot",
+      "day": 4,
+      "actor_id": "person.noah",
+      "source_id": "day-04-noah",
+      "business_object_id": "ALL",
+      "observed_at": "2026-11-05T09:23:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Pause assumed invoice pilot",
+      "description": "Noah marks assumed A2 Paused; archive duplicate draft, keep original reviewed draft, return to manual preparation until idempotency is verified.",
+      "status": "ui_saved",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "continues_observation_id": "d4.noah.duplicate-failure",
+      "assumed_automation": "A2",
+      "real_deployment": false
+    },
+    {
+      "id": "d4.noah.rework",
+      "day": 4,
+      "actor_id": "person.noah",
+      "source_id": "day-04-noah",
+      "business_object_id": "JP-804",
+      "observed_at": "2026-11-05T09:36:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Review rework effort report",
+      "description": "Simulated effort report records 20 extra active minutes investigating and removing the duplicate. This must be included in net pilot effort.",
+      "status": "displayed",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "measurements": {
+        "metric": "invoice_duplicate_rework_minutes",
+        "cases": {
+          "JP-804": 20
+        },
+        "period": "day 4",
+        "synthetic": true
+      }
+    }
+  ],
+  "coverage": {
+    "method": "authored synthetic states, no frame inspection",
+    "omitted_activity": "Not a full working day; no idle or unseen activity inferred."
+  }
+}

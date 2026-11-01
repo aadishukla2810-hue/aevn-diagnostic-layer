@@ -1,0 +1,61 @@
+{
+  "source_id": "day-2-nadia",
+  "actor_id": "person.nadia",
+  "synthetic": true,
+  "recording_media_exists": false,
+  "coverage": {
+    "scope": "Selected displayed states and attributed reports; no unseen work inferred."
+  },
+  "observations": [
+    {
+      "id": "n.pickup-receive",
+      "source_id": "day-2-nadia",
+      "actor_id": "person.nadia",
+      "observed_at": "2026-11-03T09:32:00Z",
+      "activity": "Read dispatch request",
+      "description": "Nadia opens dispatch-desk / collection Q-52 from Felix, asking which probes are released. It is not the lab quality-review message.",
+      "evidence_state": "observed",
+      "synthetic": true,
+      "business_object_id": "OC-472",
+      "message": {
+        "namespace": "dispatch-desk",
+        "channel": "collection",
+        "id": "Q-52",
+        "direction": "incoming",
+        "counterpart_actor_id": "person.felix"
+      }
+    },
+    {
+      "id": "n.release-send",
+      "source_id": "day-2-nadia",
+      "actor_id": "person.nadia",
+      "observed_at": "2026-11-03T09:40:00Z",
+      "activity": "Send partial release to dispatch",
+      "description": "Message REL-8 to Felix names QA-472-A and says release 47A only; keep 47B on hold.",
+      "evidence_state": "observed",
+      "synthetic": true,
+      "business_object_id": "OC-472",
+      "message": {
+        "namespace": "dispatch-desk",
+        "channel": "release",
+        "id": "REL-8",
+        "direction": "outgoing",
+        "counterpart_actor_id": "person.felix"
+      }
+    },
+    {
+      "id": "n.correction",
+      "source_id": "day-2-nadia",
+      "actor_id": "person.nadia",
+      "observed_at": "2026-11-03T14:35:00Z",
+      "activity": "View corrected customer message",
+      "description": "Nadia sends Ruth a correction: the earlier both-ready email was premature; 47A was collected according to Dispatch, while 47B still awaits quality release after retest. No customer reply confirming receipt is shown.",
+      "evidence_state": "observed",
+      "synthetic": true,
+      "business_object_id": "OC-472",
+      "participant_ids": [
+        "client.kestrel"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+.tour-replay { display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 0; background: transparent; color: inherit; font: inherit; }
+.tour-replay:hover { color: var(--ink); }
+.walkthrough-layer { position: fixed; inset: 0; z-index: 6000; pointer-events: none; animation: overlay-arrive 500ms ease both; }
+.walkthrough-layer.is-closing { animation: overlay-leave 220ms ease both; }
+.walkthrough-dim { position: fixed; inset: 0; background: #050506c9; opacity: 1; transition: opacity 500ms var(--ease-out); }
+.walkthrough-dim.has-spotlight { opacity: 0; }
+.walkthrough-spotlight { position: fixed; border: var(--hairline) solid #dcdce249; border-radius: 20px; background: transparent; box-shadow: 0 0 0 9999px #050506c9, 0 0 24px #ffffff08; transition: left 540ms var(--ease-out), top 540ms var(--ease-out), width 540ms var(--ease-out), height 540ms var(--ease-out), border-radius 540ms var(--ease-out); }
+.walkthrough-spotlight--strip { border-radius: 0 34px 34px 0; }
+.walkthrough-card { position: fixed; pointer-events: auto; max-height: calc(100dvh - 24px); overflow: auto; border: var(--hairline) solid transparent; border-radius: 16px; background: linear-gradient(145deg, #1c1c20, #151517) padding-box, linear-gradient(135deg, #ffffff30, #ffffff0c 55%, #ffffff20) border-box; box-shadow: 0 10px 22px #00000035, 0 32px 75px #00000050; outline: none; color: var(--ink); transition: left 540ms var(--ease-out), top 540ms var(--ease-out), width 540ms var(--ease-out); animation: walkthrough-arrive 650ms var(--ease-out) both; }
+.walkthrough-layer.is-closing .walkthrough-card { animation: dialog-leave 220ms ease both; }
+.walkthrough-header { display: flex; align-items: center; justify-content: space-between; padding: 15px 18px; }
+.walkthrough-brand { display: flex; align-items: center; gap: 9px; font-size: 10px; }
+.walkthrough-brand > .brand-word { font-size: 12px; font-weight: 650; letter-spacing: -.04em; }
+.walkthrough-brand > span:last-child { color: var(--quiet); }
+.walkthrough-progress { height: 1px; background: #ffffff08; overflow: hidden; }
+.walkthrough-progress > span { display: block; height: 100%; background: linear-gradient(90deg, #87879750, #c4c4d4d9); transition: width 650ms var(--ease-out); }
+.walkthrough-content { padding: 25px 24px 24px; }
+.walkthrough-content h2 { font-size: 25px; font-weight: 500; letter-spacing: -.045em; line-height: 1.16; margin: 0 0 13px; text-wrap: balance; }
+.walkthrough-content > p { color: #a6a6af; font-size: 12px; line-height: 1.8; margin: 0; }
+.walkthrough-count { color: #777783; font-size: 9px; font-variant-numeric: tabular-nums; }
+.walkthrough-footer { min-height: 0; width: auto; max-width: none; margin: 0; padding: 0 24px 20px; border: 0; display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 10px; }
+.walkthrough-footer > .walkthrough-actions { margin: 0; width: auto; display: flex; align-items: center; gap: 8px; }
+.walkthrough-footer .button { min-height: 31px; padding: 6px 12px; font-size: 11px; gap: 9px; }
+.walkthrough-back { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: #9999a4; padding: 0; transition: color 240ms, background 240ms; }
+.walkthrough-back:hover { background: #ffffff06; color: var(--ink); }
+.walkthrough-skip { border: 0; background: transparent; color: #8c8c98; font-size: 10px; padding: 6px 0; transition: color 240ms; }
+.walkthrough-skip:hover { color: #d1d1dc; }
+.walkthrough-back:focus-visible, .walkthrough-skip:focus-visible { outline: 1px solid #ccccdb; outline-offset: 3px; }
+@keyframes walkthrough-arrive { from { opacity: 0; transform: translateY(12px) scale(.975); } to { opacity: 1; transform: none; } }
+@media(max-width: 520px) {
+  .walkthrough-content { padding: 20px 20px 22px; }
+  .walkthrough-content h2 { font-size: 23px; }
+  .walkthrough-footer { padding: 0 20px 18px; }
+  .walkthrough-header { padding: 13px 15px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .walkthrough-layer, .walkthrough-layer *, .walkthrough-layer *::before, .walkthrough-layer *::after { animation: none !important; transition: none !important; }
+}

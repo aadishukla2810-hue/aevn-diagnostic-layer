@@ -1,0 +1,37 @@
+{
+  "source_id": "day-02-ben",
+  "source_type": "simulated_activity_dataset",
+  "synthetic": true,
+  "recording_media_exists": false,
+  "actor_id": "person.ben",
+  "day": 2,
+  "observations": [
+    {
+      "id": "d2.ben.qc-answer",
+      "day": 2,
+      "actor_id": "person.ben",
+      "source_id": "day-02-ben",
+      "business_object_id": "JP-802",
+      "observed_at": "2026-11-03T09:10:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Explain physical quality procedure",
+      "description": "Answer to workflow question: we sign a paper traveller, leave the signed first sheet in the blue tray, and tell Eva verbally. Screen shows Ben giving this answer; no camera observes the tray.",
+      "status": "reported_only",
+      "kind": "reported_physical_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "execution_observed": false,
+      "question_answer": {
+        "question": "What happens between colour check and dispatch?",
+        "answer": "Paper traveller signed, signed first sheet in blue tray, verbal handoff to Eva.",
+        "independently_confirmed": false
+      }
+    }
+  ],
+  "coverage": {
+    "method": "authored synthetic states, no frame inspection",
+    "omitted_activity": "Not a full working day; no idle or unseen activity inferred."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "source_id": "day-01-omar",
+  "source_type": "simulated_activity_dataset",
+  "synthetic": true,
+  "recording_media_exists": false,
+  "actor_id": "person.omar",
+  "day": 1,
+  "observations": [
+    {
+      "id": "d1.omar.capacity",
+      "day": 1,
+      "actor_id": "person.omar",
+      "source_id": "day-01-omar",
+      "business_object_id": "JP-801",
+      "observed_at": "2026-11-02T09:10:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Review tentative production slot",
+      "description": "Planner displays tentative Thursday slot; hard prerequisites are current proof approval and physical stock check. The slot is not released.",
+      "status": "displayed",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "participant_ids": [
+        "client.northstar"
+      ]
+    },
+    {
+      "id": "d1.omar.stock-request",
+      "day": 1,
+      "actor_id": "person.omar",
+      "source_id": "day-01-omar",
+      "business_object_id": "JP-801",
+      "observed_at": "2026-11-02T09:23:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Ask operator to check stock",
+      "description": "Posted M801-S requests Ben to check 170 gsm stock physically. No reply is in this evidence packet.",
+      "status": "sender_post_visible",
+      "kind": "message_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "message": {
+        "namespace": "juniper-team-workspace",
+        "channel": "jobs",
+        "id": "M801-S",
+        "direction": "outgoing",
+        "counterpart_actor_id": "person.ben"
+      },
+      "participant_ids": [
+        "client.northstar"
+      ]
+    }
+  ],
+  "coverage": {
+    "method": "authored synthetic states, no frame inspection",
+    "omitted_activity": "Not a full working day; no idle or unseen activity inferred."
+  }
+}

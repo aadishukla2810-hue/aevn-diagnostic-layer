@@ -1,0 +1,68 @@
+{
+  "source_id": "day-1-nadia",
+  "actor_id": "person.nadia",
+  "synthetic": true,
+  "recording_media_exists": false,
+  "coverage": {
+    "scope": "Selected displayed states and attributed reports; no unseen work inferred."
+  },
+  "observations": [
+    {
+      "id": "n.request",
+      "source_id": "day-1-nadia",
+      "actor_id": "person.nadia",
+      "observed_at": "2026-11-02T08:45:00Z",
+      "activity": "Read calibration request",
+      "description": "Ruth from Kestrel Foods requests calibration of probes 47A and 47B. The email thread names job OC-472. It does not confirm physical receipt.",
+      "evidence_state": "observed",
+      "synthetic": true,
+      "business_object_id": "OC-472",
+      "participant_ids": [
+        "client.kestrel"
+      ]
+    },
+    {
+      "id": "n.intake",
+      "source_id": "day-1-nadia",
+      "actor_id": "person.nadia",
+      "observed_at": "2026-11-02T08:55:00Z",
+      "activity": "View intake record",
+      "description": "OC-472 lists probes 47A and 47B; its intake status reads Received. This is the displayed record; the physical receipt procedure is not shown.",
+      "evidence_state": "observed",
+      "synthetic": true,
+      "business_object_id": "OC-472"
+    },
+    {
+      "id": "n.bench-send",
+      "source_id": "day-1-nadia",
+      "actor_id": "person.nadia",
+      "observed_at": "2026-11-02T09:02:00Z",
+      "activity": "Send bench handoff",
+      "description": "Intake message B-11 asks Mateo to test both OC-472 probes and attach results before quality review.",
+      "evidence_state": "observed",
+      "synthetic": true,
+      "business_object_id": "OC-472",
+      "message": {
+        "namespace": "intake-desk",
+        "channel": "bench",
+        "id": "B-11",
+        "direction": "outgoing",
+        "counterpart_actor_id": "person.mateo"
+      }
+    },
+    {
+      "id": "n.ready-claim",
+      "source_id": "day-1-nadia",
+      "actor_id": "person.nadia",
+      "observed_at": "2026-11-02T11:45:00Z",
+      "activity": "View outgoing customer update",
+      "description": "Nadia’s Sent folder shows an email to Ruth saying both OC-472 probes are ready for collection. It is an outgoing claim, and the underlying quality-release evidence is absent.",
+      "evidence_state": "observed",
+      "synthetic": true,
+      "business_object_id": "OC-472",
+      "participant_ids": [
+        "client.kestrel"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# Reviewed non-secrets only: synthetic detection fixtures, the browser extension
+# public identity key, and local tour-storage keys. Each exception pins one rule
+# and line; new findings still fail the scan.
+browser-extension/manifest.json:generic-api-key:6
+observer-macos/Sources/AEVNObserver/GeneratedPrivacyRules.swift:gitlab-pat:68
+observer-macos/Sources/AEVNObserver/GeneratedPrivacyRules.swift:jwt:76
+observer-macos/Sources/AEVNObserver/GeneratedPrivacyRules.swift:stripe-access-token:69
+observer-macos/Sources/AEVNObserver/GeneratedPrivacyRules.swift:twilio-api-key:74
+observer-macos/Sources/AEVNObserver/PrivacyRuleLibrary.swift:gitlab-pat:160
+observer-macos/Sources/AEVNObserver/VideoPrivacyAudit.swift:private-key:641
+privacy-rules/rules.json:gitlab-pat:66
+privacy-rules/rules.json:jwt:74
+privacy-rules/rules.json:stripe-access-token:67
+privacy-rules/rules.json:twilio-api-key:72
+scripts/ux-walkthrough.browser.js:generic-api-key:6
+simulation/workspace/privacy/rules.json:gitlab-pat:66
+simulation/workspace/privacy/rules.json:jwt:74
+simulation/workspace/privacy/rules.json:stripe-access-token:67
+simulation/workspace/privacy/rules.json:twilio-api-key:72
+src/Walkthrough.jsx:generic-api-key:6

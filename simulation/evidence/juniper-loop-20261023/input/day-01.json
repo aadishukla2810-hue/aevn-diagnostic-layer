@@ -1,0 +1,410 @@
+{
+  "metadata": {
+    "schema_version": "aevn.synthetic-activity-dataset/1",
+    "company": "Juniper Print Studio",
+    "synthetic": true,
+    "recording_media_exists": false,
+    "real_deployment": false,
+    "source_boundary": "Authored as if privacy-filtered recording observations had arrived; no video was inspected.",
+    "people": [
+      {
+        "id": "person.leah",
+        "display_name": "Leah Brooks",
+        "displayed_role": "Client coordinator",
+        "profile": {
+          "work_email": "leah@juniper.example",
+          "synthetic": true
+        },
+        "identity_scope": "fictional stable employee identifier"
+      },
+      {
+        "id": "person.isha",
+        "display_name": "Isha Rao",
+        "displayed_role": "Designer",
+        "profile": {
+          "work_email": "isha@juniper.example",
+          "synthetic": true
+        },
+        "identity_scope": "fictional stable employee identifier"
+      },
+      {
+        "id": "person.omar",
+        "display_name": "Omar Chen",
+        "displayed_role": "Production planner",
+        "profile": {
+          "work_email": "omar@juniper.example",
+          "synthetic": true
+        },
+        "identity_scope": "fictional stable employee identifier"
+      },
+      {
+        "id": "person.ben",
+        "display_name": "Ben Ortiz",
+        "displayed_role": "Print operator",
+        "profile": {
+          "work_email": "ben@juniper.example",
+          "synthetic": true
+        },
+        "identity_scope": "fictional stable employee identifier"
+      },
+      {
+        "id": "person.eva",
+        "display_name": "Eva Kim",
+        "displayed_role": "Dispatch coordinator",
+        "profile": {
+          "work_email": "eva@juniper.example",
+          "synthetic": true
+        },
+        "identity_scope": "fictional stable employee identifier"
+      },
+      {
+        "id": "person.noah",
+        "display_name": "Noah Reed",
+        "displayed_role": "Finance lead",
+        "profile": {
+          "work_email": "noah@juniper.example",
+          "synthetic": true
+        },
+        "identity_scope": "fictional stable employee identifier"
+      }
+    ],
+    "other_participants": [
+      {
+        "id": "client.northstar",
+        "name_as_displayed": "Mira (fictional client)",
+        "context": "Northstar Museum client"
+      },
+      {
+        "id": "client.elm",
+        "name_as_displayed": "Jules (fictional client)",
+        "context": "Elm Gallery client"
+      }
+    ],
+    "business_days": [
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06"
+    ],
+    "timing": "Virtual business time. Generated in October; no real days elapsed.",
+    "limitations": [
+      "Not a blind model benchmark. Scenario author knows the story.",
+      "Cannot test capture, redaction, video extraction or actual automation effectiveness."
+    ]
+  },
+  "day": 1,
+  "observations": [
+    {
+      "id": "d1.leah.brief",
+      "day": 1,
+      "actor_id": "person.leah",
+      "source_id": "day-01-leah",
+      "business_object_id": "JP-801",
+      "observed_at": "2026-11-02T09:10:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Review customer brief",
+      "description": "Northstar Museum requests 600 A5 booklets, delivery Friday. Customer contact Mira is fictional; address mira@northstar.example. No proof is approved yet.",
+      "status": "displayed",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "participant_ids": [
+        "client.northstar"
+      ]
+    },
+    {
+      "id": "d1.leah.quote-v1",
+      "day": 1,
+      "actor_id": "person.leah",
+      "source_id": "day-01-leah",
+      "business_object_id": "JP-801",
+      "observed_at": "2026-11-02T09:23:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Save first quote",
+      "description": "Quote Q-801 revision 1 is visibly saved: 600 booklets, £1,440, 120 gsm stock.",
+      "status": "ui_saved",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "continues_observation_id": "d1.leah.brief",
+      "participant_ids": [
+        "client.northstar"
+      ]
+    },
+    {
+      "id": "d1.leah.quote-v2",
+      "day": 1,
+      "actor_id": "person.leah",
+      "source_id": "day-01-leah",
+      "business_object_id": "JP-801",
+      "observed_at": "2026-11-02T09:36:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Save revised quote",
+      "description": "Quote Q-801 revision 2 is visibly saved: customer now requests 170 gsm, £1,680. Revision 1 remains in history.",
+      "status": "ui_saved",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "continues_observation_id": "d1.leah.quote-v1",
+      "participant_ids": [
+        "client.northstar"
+      ]
+    },
+    {
+      "id": "d1.leah.design-request",
+      "day": 1,
+      "actor_id": "person.leah",
+      "source_id": "day-01-leah",
+      "business_object_id": "JP-801",
+      "observed_at": "2026-11-02T09:49:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Send design handoff",
+      "description": "Posted message M801-D asks Isha for proof v2; includes Q-801 rev2, £1,680 and requested Friday delivery.",
+      "status": "sender_post_visible",
+      "kind": "message_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "message": {
+        "namespace": "juniper-team-workspace",
+        "channel": "jobs",
+        "id": "M801-D",
+        "direction": "outgoing",
+        "counterpart_actor_id": "person.isha"
+      },
+      "participant_ids": [
+        "client.northstar"
+      ]
+    },
+    {
+      "id": "d1.isha.receive-brief",
+      "day": 1,
+      "actor_id": "person.isha",
+      "source_id": "day-01-isha",
+      "business_object_id": "JP-801",
+      "observed_at": "2026-11-02T09:10:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Read design handoff",
+      "description": "Isha workspace displays M801-D, requesting proof v2 for the revised 170 gsm quote.",
+      "status": "displayed",
+      "kind": "incoming_message",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "message": {
+        "namespace": "juniper-team-workspace",
+        "channel": "jobs",
+        "id": "M801-D",
+        "direction": "incoming",
+        "counterpart_actor_id": "person.leah"
+      },
+      "participant_ids": [
+        "client.northstar"
+      ]
+    },
+    {
+      "id": "d1.isha.save-proof",
+      "day": 1,
+      "actor_id": "person.isha",
+      "source_id": "day-01-isha",
+      "business_object_id": "JP-801",
+      "observed_at": "2026-11-02T09:23:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Save proof v2",
+      "description": "Proof P-801-v2 is visibly saved. Approval cell says Awaiting customer. No approved production file exists.",
+      "status": "ui_saved",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "continues_observation_id": "d1.isha.receive-brief",
+      "participant_ids": [
+        "client.northstar"
+      ]
+    },
+    {
+      "id": "d1.isha.send-proof",
+      "day": 1,
+      "actor_id": "person.isha",
+      "source_id": "day-01-isha",
+      "business_object_id": "JP-801",
+      "observed_at": "2026-11-02T09:36:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Send proof link to coordinator",
+      "description": "Message M801-P to Leah contains proof P-801-v2 and asks her to obtain customer approval.",
+      "status": "sender_post_visible",
+      "kind": "message_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "message": {
+        "namespace": "juniper-team-workspace",
+        "channel": "jobs",
+        "id": "M801-P",
+        "direction": "outgoing",
+        "counterpart_actor_id": "person.leah"
+      },
+      "participant_ids": [
+        "client.northstar"
+      ]
+    },
+    {
+      "id": "d1.omar.capacity",
+      "day": 1,
+      "actor_id": "person.omar",
+      "source_id": "day-01-omar",
+      "business_object_id": "JP-801",
+      "observed_at": "2026-11-02T09:10:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Review tentative production slot",
+      "description": "Planner displays tentative Thursday slot; hard prerequisites are current proof approval and physical stock check. The slot is not released.",
+      "status": "displayed",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "participant_ids": [
+        "client.northstar"
+      ]
+    },
+    {
+      "id": "d1.omar.stock-request",
+      "day": 1,
+      "actor_id": "person.omar",
+      "source_id": "day-01-omar",
+      "business_object_id": "JP-801",
+      "observed_at": "2026-11-02T09:23:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Ask operator to check stock",
+      "description": "Posted M801-S requests Ben to check 170 gsm stock physically. No reply is in this evidence packet.",
+      "status": "sender_post_visible",
+      "kind": "message_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "message": {
+        "namespace": "juniper-team-workspace",
+        "channel": "jobs",
+        "id": "M801-S",
+        "direction": "outgoing",
+        "counterpart_actor_id": "person.ben"
+      },
+      "participant_ids": [
+        "client.northstar"
+      ]
+    },
+    {
+      "id": "d1.ben.other-job",
+      "day": 1,
+      "actor_id": "person.ben",
+      "source_id": "day-01-ben",
+      "business_object_id": "JP-802",
+      "observed_at": "2026-11-02T09:10:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Read reprint work order",
+      "description": "Work order JP-802 describes 200 replacement labels, no-charge reprint pending a physical colour check. It is unrelated to JP-801 stock.",
+      "status": "displayed",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials."
+    },
+    {
+      "id": "d1.ben.qc-report",
+      "day": 1,
+      "actor_id": "person.ben",
+      "source_id": "day-01-ben",
+      "business_object_id": "JP-802",
+      "observed_at": "2026-11-02T09:23:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Report physical quality check",
+      "description": "Ben types and posts: I checked the first sheet under the daylight lamp and signed the paper traveller; labels are acceptable. The physical check is not shown.",
+      "status": "reported_only",
+      "kind": "reported_physical_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "continues_observation_id": "d1.ben.other-job",
+      "execution_observed": false,
+      "reported_actor_id": "person.ben"
+    },
+    {
+      "id": "d1.eva.dispatch-board",
+      "day": 1,
+      "actor_id": "person.eva",
+      "source_id": "day-01-eva",
+      "business_object_id": "JP-802",
+      "observed_at": "2026-11-02T09:10:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Review dispatch board",
+      "description": "Dispatch row says Packed; carrier field blank. Packed is not carrier collection or customer delivery.",
+      "status": "displayed",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials."
+    },
+    {
+      "id": "d1.noah.quote-copy",
+      "day": 1,
+      "actor_id": "person.noah",
+      "source_id": "day-01-noah",
+      "business_object_id": "JP-801",
+      "observed_at": "2026-11-02T09:10:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Copy quote into draft invoice",
+      "description": "Finance screen shows draft D-801 with £1,680 copied from Q-801 rev2. Draft is saved but not issued or paid.",
+      "status": "ui_saved",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "participant_ids": [
+        "client.northstar"
+      ]
+    },
+    {
+      "id": "d1.noah.baseline",
+      "day": 1,
+      "actor_id": "person.noah",
+      "source_id": "day-01-noah",
+      "business_object_id": "ALL",
+      "observed_at": "2026-11-02T09:23:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Review baseline effort report",
+      "description": "Two comparable baseline jobs JP-790 and JP-791 each needed 12 active handling minutes from finance. Report excludes waiting time. Sample n=2.",
+      "status": "displayed",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "measurements": {
+        "metric": "invoice_draft_active_minutes",
+        "cases": {
+          "JP-790": 12,
+          "JP-791": 12
+        },
+        "period": "prior two completed comparable jobs",
+        "synthetic": true
+      }
+    }
+  ]
+}

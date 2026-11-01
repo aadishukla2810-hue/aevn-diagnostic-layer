@@ -1,0 +1,86 @@
+{
+  "schema_version": "aevn.synthetic-loop-run/1",
+  "company": "Juniper Print Studio",
+  "map_id": "juniper.five-day-loop-v2",
+  "synthetic": true,
+  "real_deployment": false,
+  "source_packet_count": 30,
+  "employee_count": 6,
+  "observation_count": 51,
+  "days": [
+    {
+      "day": 1,
+      "date": "2026-11-02",
+      "title": "See the existing work",
+      "summary": "Client coordination \u2192 design \u2192 planning \u2192 production/QC \u2192 dispatch \u2192 finance. Quote revisions are retained. Proof approval and physical stock/QC handoffs remain open.",
+      "revision": 3,
+      "map_version": "day-1",
+      "observations": 14
+    },
+    {
+      "day": 2,
+      "date": "2026-11-03",
+      "title": "Connect handoffs and missing context",
+      "summary": "The proof handoff now has receiver evidence. Ben explains the paper traveller, blue tray and verbal release. Repetitive draft copying and mismatched proof approval suggest two guarded pilots and one process change.",
+      "revision": 9,
+      "map_version": "day-2",
+      "observations": 24
+    },
+    {
+      "day": 3,
+      "date": "2026-11-04",
+      "title": "Assume small pilots are running",
+      "summary": "In roleplay A1 rejects stale artwork approval and prepares a current-proof handoff. Omar retains final release. A2 prepares reviewed drafts. The operator adds a visible QC handoff marker.",
+      "revision": 15,
+      "map_version": "day-3",
+      "observations": 34
+    },
+    {
+      "day": 4,
+      "date": "2026-11-05",
+      "title": "Notice a failure and pause the pilot",
+      "summary": "A2 produces duplicate drafts on a retry and is paused. The team corrects Booked versus Delivered confusion. A future approval rule is reported, while a hand-collection exception stays local to one job.",
+      "revision": 22,
+      "map_version": "day-4",
+      "observations": 43
+    },
+    {
+      "day": 5,
+      "date": "2026-11-06",
+      "title": "Update the rule and assess the outcome",
+      "summary": "The new commercial threshold is documented for future work. Artwork approval remains separate. A1 has 75% eligible use; A2 remains paused and its sampled net handling result is worse, not better.",
+      "revision": 27,
+      "map_version": "day-5",
+      "observations": 51
+    }
+  ],
+  "summary": "Six fictional employees across five virtual days. Activity is mapped, opportunities are proposed, pilots are assumed, failures and feedback arrive, then maps and decisions are revised.",
+  "outcomes": [
+    {
+      "subject": "A1 \u00b7 proof handoff",
+      "result": "75% eligible adoption; benefit not proven",
+      "detail": "3 of 4 eligible jobs use the assumed pilot. One bypass and an excluded unapproved job remain explicit."
+    },
+    {
+      "subject": "A2 \u00b7 invoice drafts",
+      "result": "Paused after duplicate drafts; sampled net effort is worse",
+      "detail": "16 gross handling minutes saved minus 20 rework minutes = 4 extra minutes. No real automation was built."
+    },
+    {
+      "subject": "P1 \u00b7 physical QC handoff",
+      "result": "Promising feedback, insufficient measured coverage",
+      "detail": "The marker is visible and feedback is attributed. Missing afternoon evidence prevents a complete adoption claim."
+    }
+  ],
+  "validation_scope": "Authored end-to-end simulation and service replay, not a blinded AI accuracy benchmark. Semantic interpretation was supplied by the primary assistant; the production automatic analyst remains unconnected. Sixteen authored fixture/source checks, two added regression checks and eighteen browser checks passed. These are not an AI accuracy score.",
+  "analysis_method": "Primary-assistant-authored analysis plus generic observation projection. No separate model call or actual recording was used.",
+  "verification": {
+    "predeclared_fixture_checks_passed": 16,
+    "predeclared_fixture_checks_total": 16,
+    "added_regression_checks_passed": 2,
+    "service_and_projector_tests_passed": 11,
+    "browser_checks_passed": 18,
+    "independent_model_accuracy_evaluation": false,
+    "production_end_to_end_complete": false
+  }
+}

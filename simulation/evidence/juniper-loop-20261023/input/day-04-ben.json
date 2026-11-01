@@ -1,0 +1,36 @@
+{
+  "source_id": "day-04-ben",
+  "source_type": "simulated_activity_dataset",
+  "synthetic": true,
+  "recording_media_exists": false,
+  "actor_id": "person.ben",
+  "day": 4,
+  "observations": [
+    {
+      "id": "d4.ben.qc-feedback",
+      "day": 4,
+      "actor_id": "person.ben",
+      "source_id": "day-04-ben",
+      "business_object_id": "ALL",
+      "observed_at": "2026-11-05T09:10:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Give quality handoff feedback",
+      "description": "Ben says the new QC marker avoids repeat verbal questions, but he sometimes forgets to set the board marker. No usage count is supplied.",
+      "status": "reported_only",
+      "kind": "reported_context",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials.",
+      "execution_observed": false,
+      "feedback": {
+        "subject": "QC marker",
+        "verbatim": "Fewer repeat questions, but I sometimes forget the board marker."
+      }
+    }
+  ],
+  "coverage": {
+    "method": "authored synthetic states, no frame inspection",
+    "omitted_activity": "Not a full working day; no idle or unseen activity inferred."
+  }
+}

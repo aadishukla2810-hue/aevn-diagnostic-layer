@@ -1,0 +1,13 @@
+{
+ "type":"object","additionalProperties":false,
+ "required":["executionPack","privateEvaluation","sources"],
+ "properties":{
+  "executionPack":{"type":"object","additionalProperties":false,"required":["schema","id","company","durationSeconds","employees","documents"],"properties":{
+   "schema":{"type":"string","enum":["aevn.simulation.v1"]},"id":{"type":"string"},"company":{"type":"string"},"durationSeconds":{"type":"integer"},
+   "employees":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","name","role","instructions"],"properties":{"id":{"type":"string"},"name":{"type":"string"},"role":{"type":"string"},"instructions":{"type":"string"}}}},
+   "documents":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","title","text","readers"],"properties":{"id":{"type":"string"},"title":{"type":"string"},"text":{"type":"string"},"readers":{"type":"array","items":{"type":"string"}}}}}
+  }},
+  "privateEvaluation":{"type":"string","description":"Private Markdown answer key: expected facts, handoffs, uncertainties, observable evidence, and scoring. Never part of execution instructions."},
+  "sources":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["url","supports"],"properties":{"url":{"type":"string"},"supports":{"type":"string"}}}}
+ }
+}

@@ -1,0 +1,31 @@
+{
+  "source_id": "day-05-isha",
+  "source_type": "simulated_activity_dataset",
+  "synthetic": true,
+  "recording_media_exists": false,
+  "actor_id": "person.isha",
+  "day": 5,
+  "observations": [
+    {
+      "id": "d5.isha.new-proof",
+      "day": 5,
+      "actor_id": "person.isha",
+      "source_id": "day-05-isha",
+      "business_object_id": "JP-806",
+      "observed_at": "2026-11-06T09:10:00Z",
+      "observation_time_basis": "fictional displayed state, not task duration",
+      "action_time": null,
+      "activity": "Save new proof awaiting client",
+      "description": "Proof P-806-v1 is saved Awaiting client approval. No assumption that coordinator commercial approval equals artwork approval.",
+      "status": "ui_saved",
+      "kind": "document_activity",
+      "synthetic": true,
+      "evidence_state": "simulated_screen_observation",
+      "privacy": "Fictional work context only; no real personal data or credentials."
+    }
+  ],
+  "coverage": {
+    "method": "authored synthetic states, no frame inspection",
+    "omitted_activity": "Not a full working day; no idle or unseen activity inferred."
+  }
+}

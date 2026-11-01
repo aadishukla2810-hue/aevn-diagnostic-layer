@@ -1,0 +1,94 @@
+{
+  "schema_version": "aevn.synthetic-activity-dataset/1",
+  "company": "Juniper Print Studio",
+  "synthetic": true,
+  "recording_media_exists": false,
+  "real_deployment": false,
+  "source_boundary": "Authored as if privacy-filtered recording observations had arrived; no video was inspected.",
+  "people": [
+    {
+      "id": "person.leah",
+      "display_name": "Leah Brooks",
+      "displayed_role": "Client coordinator",
+      "profile": {
+        "work_email": "leah@juniper.example",
+        "synthetic": true
+      },
+      "identity_scope": "fictional stable employee identifier"
+    },
+    {
+      "id": "person.isha",
+      "display_name": "Isha Rao",
+      "displayed_role": "Designer",
+      "profile": {
+        "work_email": "isha@juniper.example",
+        "synthetic": true
+      },
+      "identity_scope": "fictional stable employee identifier"
+    },
+    {
+      "id": "person.omar",
+      "display_name": "Omar Chen",
+      "displayed_role": "Production planner",
+      "profile": {
+        "work_email": "omar@juniper.example",
+        "synthetic": true
+      },
+      "identity_scope": "fictional stable employee identifier"
+    },
+    {
+      "id": "person.ben",
+      "display_name": "Ben Ortiz",
+      "displayed_role": "Print operator",
+      "profile": {
+        "work_email": "ben@juniper.example",
+        "synthetic": true
+      },
+      "identity_scope": "fictional stable employee identifier"
+    },
+    {
+      "id": "person.eva",
+      "display_name": "Eva Kim",
+      "displayed_role": "Dispatch coordinator",
+      "profile": {
+        "work_email": "eva@juniper.example",
+        "synthetic": true
+      },
+      "identity_scope": "fictional stable employee identifier"
+    },
+    {
+      "id": "person.noah",
+      "display_name": "Noah Reed",
+      "displayed_role": "Finance lead",
+      "profile": {
+        "work_email": "noah@juniper.example",
+        "synthetic": true
+      },
+      "identity_scope": "fictional stable employee identifier"
+    }
+  ],
+  "other_participants": [
+    {
+      "id": "client.northstar",
+      "name_as_displayed": "Mira (fictional client)",
+      "context": "Northstar Museum client"
+    },
+    {
+      "id": "client.elm",
+      "name_as_displayed": "Jules (fictional client)",
+      "context": "Elm Gallery client"
+    }
+  ],
+  "business_days": [
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06"
+  ],
+  "timing": "Virtual business time. Generated in October; no real days elapsed.",
+  "limitations": [
+    "Not a blind model benchmark. Scenario author knows the story.",
+    "Cannot test capture, redaction, video extraction or actual automation effectiveness."
+  ]
+}
