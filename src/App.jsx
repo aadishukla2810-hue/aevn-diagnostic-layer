@@ -1,10 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
-  ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Bot, BrainCircuit, CalendarDays, Check,
-  CheckCircle2, ChevronDown, ChevronRight, CircleDashed, Clock3, Database, Download,
-  FileCheck2, FileText, Fingerprint, Gauge, GitBranch, Globe, Layers3, Link2,
-  LockKeyhole, Mail, MonitorUp, Menu, MessageSquare, Mic, Pause, Play, PlugZap,
-  Plus, Radar, Search, ScanText, ShieldCheck, Square, Sparkles, Target, Video, X, Zap,
+  ArrowLeft, ArrowRight, ArrowUp, BrainCircuit, Check, CheckCircle2, ChevronDown,
+  ChevronRight, CircleDashed, Database, Download, FileCheck2, FileText, Globe,
+  LockKeyhole, Mail, Menu, MessageSquare, Mic, MonitorUp, Pause, Play, Plus,
+  Radar, ScanText, Search, ShieldCheck, Sparkles, Square, Video, X,
 } from 'lucide-react'
 import { recordingElapsed } from './recorder-state.js'
 import { AnimatedPrompt, Disclosure, SceneTransition, useAnimatedDialog, usePageMotion } from './Motion.jsx'
@@ -77,6 +76,7 @@ function App() {
         <a href="#how" onClick={() => setMobileNav(false)}>How it works</a>
         <a href="#security" onClick={() => setMobileNav(false)}>Privacy</a>
         <a href="/prototypes/workflow-map/">Workflow map</a>
+        <a href="/workspace">Company workspace</a>
         <button className="nav-login" onClick={() => start()}>Explore demo</button>
         <button className="button button--dark button--small" onClick={record}><MonitorUp size={14} /> Open recorder <ArrowUp size={13} className="diagonal-arrow" /></button>
         </div>
@@ -235,21 +235,6 @@ function RecorderModal({ onClose, closing }) {
   useEffect(() => {
     if (snapshot.status === 'complete') refreshSessions()
   }, [snapshot.status])
-
-  const startRecording = async () => {
-    setBusy(true)
-    setError('')
-    try {
-      const response = await fetch('/api/observer/start', { method: 'POST' })
-      const data = await response.json()
-      if (!response.ok) throw new Error(data.error || 'Unable to start recording')
-      setSnapshot(data)
-    } catch (requestError) {
-      setError(requestError.message)
-    } finally {
-      setBusy(false)
-    }
-  }
 
   const stopRecording = async () => {
     setBusy(true)

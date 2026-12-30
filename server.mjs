@@ -8,10 +8,15 @@ import { fileURLToPath } from 'node:url'
 import { CompanyMapStore } from './lib/company-map-store.mjs'
 import { companyMapApi } from './lib/company-map-api.mjs'
 import { ActivityMapIngest } from './lib/activity-map-ingest.mjs'
+import { organizationStore } from './lib/organization.mjs'
+import { workspaceApi } from './lib/workspace-api.mjs'
 
 const port = Number(process.env.PORT || 5173)
 const production = process.env.NODE_ENV === 'production'
 const root = dirname(fileURLToPath(import.meta.url))
+const workspaceDirectory = resolve(process.env.AEVN_WORKSPACE_DATA || join(homedir(), 'Library', 'Application Support', 'AEVN Workspace'))
+if (workspaceDirectory === root || workspaceDirectory.startsWith(root + sep)) throw Error('Keep workspace accounts outside the served project.')
+const handleWorkspace = workspaceApi(organizationStore(workspaceDirectory))
 const companyMapStore = new CompanyMapStore(process.env.AEVN_COMPANY_DATA || join(root, '.aevn-company-data'))
 const activityMapper = new ActivityMapIngest({ store: companyMapStore,
   ledgerRoot: join(homedir(), 'Library', 'Application Support', 'AEVN Mapper', 'activity-inputs'),
@@ -540,6 +545,7 @@ async function readJson(req) {
 }
 
 async function handleApi(req, res) {
+  if (await handleWorkspace(req, res)) return true
   if (await handleCompanyMap(req, res)) return true
   const url = new URL(req.url, 'http://127.0.0.1')
 
@@ -780,6 +786,7 @@ const mime = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
+  '.woff2': 'font/woff2',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.json': 'application/json',
@@ -824,6 +831,6 @@ const server = createServer(async (req, res) => {
 })
 
 server.listen(port, '127.0.0.1', () => {
-  console.log(`AEVN is running at http://127.0.0.1:${port}`)
+  console.log(`AEVN is running at http://127.0.0.1:${server.address().port}`)
   console.log(process.env.OPENAI_API_KEY ? 'OpenAI reasoning is connected.' : 'Using local workflow reasoning. Add OPENAI_API_KEY to .env.local for the live model.')
 })

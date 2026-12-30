@@ -298,7 +298,6 @@ final class FloatingRecorderPanel {
         timerLabel.setAccessibilityLabel("Recording timer")
 
         configureButton(startButton, title: "Start", action: #selector(startPressed))
-        startButton.usesOpaqueStyle = true
         configureButton(pauseButton, title: "Pause", action: #selector(pausePressed))
         configureButton(stopButton, title: "Stop", action: #selector(stopPressed))
 

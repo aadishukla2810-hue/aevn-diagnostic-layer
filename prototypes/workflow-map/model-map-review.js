@@ -2,7 +2,6 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 export function mountModelMapReview(getState,{openDialog}) {
   if(getState().map.analysis_provenance?.method!=='model')return null;
   const $=s=>document.querySelector(s),controls=$('.map-evidence-controls');
-  $('#revision-select').parentElement.hidden=true;$('#map-changes').hidden=true;
   const sources=ids=>ids.map(id=>{const r=getState().map.evidence_registry[id];return r?`<a href="${esc(r.artifact_url)}" target="_blank" rel="noopener">${esc(id)}</a>`:esc(id)}).join(' · ');
   const person=id=>{const m=getState().map;const p=[...m.employees,...m.other_participants].find(p=>p.id===id);return p?.display_name||p?.name_as_displayed||'Unassigned'};
   const understanding=document.createElement('button');understanding.id='ai-understanding';understanding.className='outline-btn';understanding.textContent='Understanding & questions';controls.append(understanding);
@@ -16,7 +15,6 @@ export function mountModelMapReview(getState,{openDialog}) {
     const {map}=getState(),p=map.analysis_provenance,u=p.usage||{};
     openDialog(`<div class="dialog-kicker">Source-linked AI map</div><h2 id="dialog-title">Built from the activity.</h2><p class="intro">The model receives the supplied activity datasets and the previous map. Each update keeps its supporting evidence and history.</p><div class="facts"><div><span>Model requested</span><b>${esc(p.requested_model)}</b></div><div><span>Source observations</span><b>${Object.keys(map.evidence_registry).length}</b></div><div><span>Mapping time</span><b>${Math.round((p.elapsed_ms||0)/1000)} seconds</b></div><div><span>Input / output tokens</span><b>${esc(u.input_tokens??'Not reported')} / ${esc(u.output_tokens??'Not reported')}</b></div></div><p class="form-note">${map.scope.synthetic?'This example uses fictional activity data. ':''}Reported work stays attributed to its source. No automations are deployed from this map.</p>`);
   };
-  const selector=$('#dataset-select');fetch('/api/company-maps').then(r=>r.json()).then(maps=>{selector.innerHTML=maps.map(m=>`<option value="${esc(m.map_id)}" ${m.map_id===getState().map.map_id?'selected':''}>${esc(m.title)}</option>`).join('');selector.onchange=()=>{location.search='?map='+encodeURIComponent(selector.value)}}).catch(()=>{});
   const refresh=()=>{
     const {map,annotations}=getState();$('.preview-label').textContent=map.scope.synthetic?'Fictional company · AI-mapped':'AI-mapped activity';
     $('.bottom-note').textContent='Activity → AI map → new evidence → revised map. Sources stay linked; questions are not sent automatically. No automations deployed.';

@@ -1,6 +1,6 @@
 # Activity data → AI map → updated map
 
-The local preview now has a real model-backed producer. It is separate from recording extraction, the accepted collection baseline, opportunity analysis and automation execution. The earlier Juniper replay remains an authored-analysis demo; it has not been relabeled as an AI benchmark.
+The local preview now has a real model-backed producer. It is separate from recording extraction, the accepted collection baseline, opportunity analysis and automation execution.
 
 `POST /api/company-maps/:mapId/ingest` accepts a `request_id`, `expected_revision`, local simulation `source_root`, optional company participant metadata and an array of activity packets. First ingestion requires the company. Later batches can contain only new packets: the private input ledger merges immutable source IDs with prior evidence and supplies the current map to a fresh model call.
 
@@ -28,12 +28,12 @@ A source packet contains `source_id`, `synthetic: true`, and `observations` with
 
 `npm run map:check` exercises the generic structural and lifecycle guards with mock transport. Those unit tests are not model accuracy measurements.
 
-## Fresh Oriole test, 28 October 2026
+## Historical Oriole test, 28 October 2026
 
-Open [the actual AI-produced map](http://127.0.0.1:5195/prototypes/workflow-map/?map=oriole.ai-map-20261028). The five fictional employees supplied twelve first-day observations and eleven new second-day observations. Two real model calls produced revisions 1 and 2, with twelve then twenty-three steps. The page updated without navigation; replaying the second batch called no model and kept revision 2.
+The five fictional employees supplied twelve first-day observations and eleven new second-day observations. Two real model calls produced revisions 1 and 2, with twelve then twenty-three steps. The page updated without navigation; replaying the second batch called no model and kept revision 2.
 
 `test-artifacts/ai-map-20261028/evaluation.json` records eighteen predeclared checks, exact stage-prompt hashes, frozen pipeline hashes, token counts and limits. Semantic adjudication is by the primary assistant against the sealed synthetic answer key, not an external independent evaluator. This small explicit-status dataset is not a production-wide accuracy or long-session benchmark. Some retained compound questions could be shortened to their remaining unanswered parts.
 
-Public JSON/Markdown map exports and exact fictional source packets are in `simulation/evidence/oriole-ai-map-20261028/`. The generated public build includes only published model-map revisions and their explicitly cited fictional packets; private input ledgers, evaluator answers and attempt logs are excluded.
+Historical datasets are outside the checkout. When local model exports exist, the build includes published fictional revisions and the synthetic source packets they cite.
 
 Official runner references: [Codex non-interactive execution](https://learn.chatgpt.com/docs/developer-commands#codex-exec) and [capability-reduction settings](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agent-file-schema). Local executable flags and successful tool-free model receipts were also checked for this implementation.

@@ -5,8 +5,6 @@ import QuartzCore
 // charcoal material; no capture, tilt or glass rendering.
 @MainActor
 final class LiquidActionButton: NSButton {
-    var usesOpaqueStyle = true
-    var accent = RecorderTheme.raised
     private var hovering = false
     private var tracking: NSTrackingArea?
     private var emphasis: CGFloat = 0

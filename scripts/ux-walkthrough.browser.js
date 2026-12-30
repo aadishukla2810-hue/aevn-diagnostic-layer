@@ -2,7 +2,7 @@ async (page) => {
   const context = await page.context().browser().newContext({ viewport: { width: 1440, height: 1000 } })
   const ui = await context.newPage()
   const checks = [], errors = [], commands = []
-  const root = '/Users/aadityashukla/Desktop/Diagnostic Layer/test-artifacts/ux-walkthrough-2026-10-07'
+  const root = 'test-artifacts/ux-walkthrough'
   const key = 'aevn-walkthrough-v1'
   const assert = (value, label) => { if (!value) throw new Error(label); checks.push(label) }
   let state = 'idle'

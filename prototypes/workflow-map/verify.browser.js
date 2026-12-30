@@ -4,7 +4,7 @@ async(page)=>{
  p.on('pageerror',e=>errors.push(e.message));
  const assert=(ok,name)=>{if(!ok)throw Error(name);checks.push(name)};
  try{
- await p.goto('http://127.0.0.1:5184/prototypes/workflow-map/');
+ await p.goto('http://127.0.0.1:5184/prototypes/workflow-map/?example=returns');
  await p.locator('#sign-in').click();await p.locator('[data-signin=riley]').click();await p.locator('#account-profile').click();
  await p.getByRole('button',{name:'Ember avatar',exact:true}).click();await p.getByRole('button',{name:'Save my profile'}).click();
  assert(await p.locator('[data-person-avatar=riley]').evaluateAll(es=>es.length>3&&es.every(e=>e.dataset.avatar==='2')),'Avatar updates throughout employee view');
@@ -21,7 +21,10 @@ async(page)=>{
  await p.reload();const state=await p.evaluate(()=>JSON.parse(localStorage.getItem('aevn.workflow-people.v1')));assert(state.added.length===1&&state.contexts.length===2&&state.people.length===7,'Profiles, activity and evidence persist');assert((await p.locator('#canvas-eyebrow').innerText()).includes('John QA'),'Personal view restored on reload');
  await p.locator('#company-tab').click();await p.waitForTimeout(300);assert(await p.locator('[data-node]').count()===9,'Added activity reaches connected map');await p.locator('#walk').click();assert((await p.locator('#walk').innerText()).includes('Pause'),'Guided flow starts');await p.waitForTimeout(3400);assert((await p.locator('#walk').innerText()).includes('2/9'),'Guided flow advances');await p.locator('#walk').click();assert((await p.locator('#walk').innerText()).includes('Walk'),'Guided flow pauses');
  await p.locator('[data-follow=morgan]').click();assert(await p.locator('.node.dimmed').count()>0,'Person focus highlights relevant connections');await p.locator('#clear-focus').click();assert(await p.locator('.node.dimmed').count()===0,'Show everyone restores map');
- await p.locator('[data-node=correct]').click();await p.locator('#open-evidence').click();await p.waitForFunction(()=>document.querySelector('video').readyState>=1,{}, {timeout:15000});await p.waitForTimeout(200);assert(await p.locator('video').evaluate(v=>v.videoWidth===1920&&Math.abs(v.currentTime-301.6)<.5),'Source recording opens at matching evidence time');await p.keyboard.press('Escape');
+ await p.locator('[data-node=correct]').click();
+ await p.locator('.sample-time').filter({hasText:'05:01'}).waitFor({state:'visible',timeout:4000});
+ assert(await p.locator('#video').getAttribute('src')===null,'Example preserves the citation time without loading unavailable video');
+ await p.keyboard.press('Escape');
  await p.locator('#employee-tab').focus();await p.keyboard.press('ArrowLeft');await p.waitForTimeout(250);assert(await p.locator('#employee-tab').getAttribute('aria-selected')==='true','Mode keyboard navigation works');
  await p.setViewportSize({width:390,height:844});await p.waitForTimeout(200);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Mobile has no document overflow');if(await p.locator('#close-peek').isVisible())await p.locator('#close-peek').click();await p.locator('#open-sidebar').click();await p.locator('#account-profile').click();await p.locator('#profile-name').fill('<img src=x onerror=alert(1)>');await p.getByRole('button',{name:'Save my profile'}).click();assert(await p.locator('#account-profile img').count()===0,'User names render as text, not HTML');
  await p.emulateMedia({reducedMotion:'reduce'});assert(await p.locator('.detail-content').evaluate(e=>getComputedStyle(e).animationName==='none'),'Reduced motion respected');

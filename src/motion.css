@@ -81,7 +81,7 @@ button:not(:disabled):active { transform: translateY(1px) scale(.98); transition
 .button:hover > svg:last-child:not(:first-child), .hero-record button:hover svg:last-child { transform: translateX(3px); }
 .button:hover > svg.diagonal-arrow, .prompt-suggestions button:hover svg { transform: rotate(45deg) translateY(-2px); }
 .send-button:not(:disabled):hover svg { transform: translateY(-2px); }
-.icon-button, .send-button, .round-control, .prompt-suggestions button { border-width: var(--hairline); }
+.icon-button, .send-button, .prompt-suggestions button { border-width: var(--hairline); }
 .prompt-suggestions { gap: 7px; margin-top: 14px; }
 .prompt-suggestions button { background: #161618; padding: 5px 8px; font-size: 10px; border-radius: 6px; border-color: #ffffff10; }
 .prompt-suggestions button:hover { transform: scale(1.02); }

@@ -1,13 +1,13 @@
 async(page)=>{
  const context=await page.context().browser().newContext({viewport:{width:1440,height:1000}}),p=await context.newPage();
- const checks=[],errors=[],base='http://127.0.0.1:5195',url=base+'/prototypes/workflow-map/?map=juniper.five-day-loop-v2';
+ const checks=[],errors=[],base='http://127.0.0.1:5195',url=base+'/prototypes/workflow-map/?map=verification.company-loop';
  p.on('pageerror',e=>errors.push(e.message));const check=(v,name)=>{if(!v)throw Error(name);checks.push(name)};
  const read=()=>p.locator('[data-node]').first().evaluate(e=>({id:e.dataset.node,x:parseFloat(e.style.left),y:parseFloat(e.style.top),angle:parseFloat(e.style.getPropertyValue('--card-angle')),width:parseFloat(getComputedStyle(e).width)}));
  const close=(a,b)=>Math.abs(a-b)<.3;
  async function move(dx,dy){const box=await p.locator('[data-node]').first().boundingBox();await p.mouse.move(box.x+box.width/2,box.y+box.height/2);await p.mouse.down();await p.mouse.move(box.x+box.width/2+dx,box.y+box.height/2+dy,{steps:14});await p.mouse.up();await p.waitForTimeout(850)}
  try{
-  await p.goto(url);await p.locator('#simulation-day').waitFor();await p.waitForTimeout(400);
-  const beforeState=await(await p.request.get(base+'/api/company-maps/juniper.five-day-loop-v2')).json();
+  await p.goto(url);await p.locator('.shared-map-status').waitFor();await p.waitForTimeout(400);
+  const beforeState=await(await p.request.get(base+'/api/company-maps/verification.company-loop')).json();
   const original=await read(),scale=Number(await p.locator('#zoom-label').innerText().then(t=>t.replace('%','')))/100;
   const originalEdge=await p.locator('[data-edge-from]').first().getAttribute('d');
   await move(100,50);const moved=await read();
@@ -30,11 +30,11 @@ async(page)=>{
     return Math.hypot(expected.x-start.x,expected.y-start.y);
   });
   check(connectionError<.1,'Connection endpoint remains attached to the rotated card boundary');
-  await p.reload();await p.locator('#simulation-day').waitFor();const restored=await read();
+  await p.reload();await p.locator('.shared-map-status').waitFor();const restored=await read();
   check(close(restored.x,turned.x)&&close(restored.y,turned.y)&&close(restored.angle,turned.angle),'Position and deliberate rotation survive reload');
   await p.locator('[data-node]').first().focus();await p.keyboard.press('ArrowRight');await p.waitForTimeout(700);
   check(close((await read()).x,restored.x+10),'Focused cards can be moved with the keyboard');
-  await p.locator('#employee-tab').click();await p.waitForFunction(()=>document.querySelector('#employee-tab').getAttribute('aria-selected')==='true'&&document.querySelectorAll('[data-node]').length<51);
+  await p.locator('#employee-tab').click();await p.waitForFunction(()=>document.querySelector('#employee-tab').getAttribute('aria-selected')==='true'&&document.querySelectorAll('[data-node]').length===1);
   check(close((await read()).x,40)&&close((await read()).angle,0),'Individual employee view has its own layout');
   await p.locator('#company-tab').click();await p.waitForTimeout(400);check(close((await read()).x,restored.x+10),'Switching back preserves the connected-map layout');
   await p.locator('#reset-card-layout').click();const reset=await read();check(close(reset.x,original.x)&&close(reset.y,original.y)&&close(reset.angle,0),'Reset restores the original layout and rotation');
@@ -47,7 +47,7 @@ async(page)=>{
   const beforeCancel=await read(),cancelBox=await p.locator('[data-node]').first().boundingBox();await p.mouse.move(cancelBox.x+cancelBox.width/2,cancelBox.y+cancelBox.height/2);await p.mouse.down();await p.mouse.move(cancelBox.x+cancelBox.width/2+60,cancelBox.y+cancelBox.height/2+40,{steps:8});await p.keyboard.press('Escape');await p.mouse.up();await p.waitForTimeout(850);
   check(close((await read()).x,beforeCancel.x)&&close((await read()).y,beforeCancel.y),'Escape cancels a drag without saving its unfinished position');
   await p.emulateMedia({reducedMotion:'reduce'});await move(36,18);check(Math.abs((await read()).angle)<.01,'Reduced motion removes incidental tilt while preserving movement');
-  const afterState=await(await p.request.get(base+'/api/company-maps/juniper.five-day-loop-v2')).json();check(JSON.stringify(beforeState)===JSON.stringify(afterState),'Layout edits never change evidence or shared map state');
+  const afterState=await(await p.request.get(base+'/api/company-maps/verification.company-loop')).json();check(JSON.stringify(beforeState)===JSON.stringify(afterState),'Layout edits never change evidence or shared map state');
   check(errors.length===0,'No browser errors');return{checks,count:checks.length,errors};
  }finally{await context.close()}
 }

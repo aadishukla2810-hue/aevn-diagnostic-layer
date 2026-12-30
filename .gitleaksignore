@@ -13,8 +13,4 @@ privacy-rules/rules.json:jwt:74
 privacy-rules/rules.json:stripe-access-token:67
 privacy-rules/rules.json:twilio-api-key:72
 scripts/ux-walkthrough.browser.js:generic-api-key:6
-simulation/workspace/privacy/rules.json:gitlab-pat:66
-simulation/workspace/privacy/rules.json:jwt:74
-simulation/workspace/privacy/rules.json:stripe-access-token:67
-simulation/workspace/privacy/rules.json:twilio-api-key:72
 src/Walkthrough.jsx:generic-api-key:6

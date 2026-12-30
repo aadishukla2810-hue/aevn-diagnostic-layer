@@ -16,9 +16,23 @@ async (page) => {
     return response.json();
   }
   try {
-    const source = await (await p.request.get(base + '/api/company-maps/cedar.co218')).json();
-    const map = structuredClone(source.map); map.map_id = id; map.title = 'Isolated main-flow verification';
-    let current = await post('publish', { request_id: 'ui-initial', expected_revision: 0, map, source_root: source.source_root, author: 'UI verification', reason: 'Isolated synthetic service test' });
+    const sourceRoot = '/test-source';
+    const map = {
+      map_id: id, title: 'Isolated main-flow verification',
+      scope: { synthetic: true, organization_as_displayed: 'Example team' },
+      employees: [
+        { id: 'a', display_name: 'A', displayed_role: 'Intake', observed_step_ids_in_local_order: ['request'] },
+        { id: 'b', display_name: 'B', displayed_role: 'Review', observed_step_ids_in_local_order: ['review'] }
+      ],
+      other_participants: [],
+      nodes: [
+        { id: 'request', actor_id: 'a', label: 'Read a request', summary: 'Review the new request.', kind: 'reference', status: 'displayed', observation_ids: ['first'] },
+        { id: 'review', actor_id: 'b', label: 'Check the details', summary: 'Check the details supplied.', kind: 'review', status: 'displayed', observation_ids: ['second'] }
+      ],
+      edges: [{ from: 'request', to: 'review', relation: 'handoff' }],
+      evidence_registry: { first: {source_id:'a'}, second: {source_id:'b'} }
+    };
+    let current = await post('publish', { request_id: 'ui-initial', expected_revision: 0, map, source_root: sourceRoot, author: 'UI verification', reason: 'Isolated synthetic service test' });
     const url = base + '/prototypes/workflow-map/?map=' + id;
     await Promise.all([p.goto(url), q.goto(url)]);
     await Promise.all([p.locator('.shared-map-status').waitFor(), q.locator('.shared-map-status').waitFor()]);
@@ -62,7 +76,7 @@ async (page) => {
     const before = await q.locator('.node.selected').getAttribute('data-node');
     current = await state();
     const updated = structuredClone(current.map); updated.title = 'Updated evidence-backed map'; updated.nodes[0].summary += ' UI verification of a new sourced revision.';
-    await post('publish', { request_id: 'ui-update', expected_revision: current.revision, map: updated, source_root: source.source_root, author: 'Test map producer', reason: 'New source snapshot for propagation test' });
+    await post('publish', { request_id: 'ui-update', expected_revision: current.revision, map: updated, source_root: sourceRoot, author: 'Test map producer', reason: 'New source snapshot for propagation test' });
     await q.waitForFunction(() => document.querySelector('.document-heading p').textContent === 'Updated evidence-backed map');
     assert(await q.locator('.node.selected').getAttribute('data-node') === before, 'Published map updates in place and preserves selection');
     await q.getByRole('button', { name: 'Live history', exact: true }).click();
@@ -70,8 +84,14 @@ async (page) => {
     assert(await q.locator('.loop-list article').count() === 5, 'History contains all five immutable revisions');
     await q.reload(); await q.locator('.shared-map-status').waitFor();
     assert(await q.locator('#context-count').textContent() === '1', 'Shared context survives page reload');
-    await p.goto(base + '/prototypes/workflow-map/?version=v1'); await p.locator('[data-node]').first().waitFor();
-    assert(await p.locator('.shared-map-status').count() === 0 && await p.locator('[data-node]').count() === map.nodes.length, 'Pinned historical preview remains independent of live state');
+    await p.goto(url + '&at=1');
+    await p.locator('[data-node]').first().waitFor();
+    assert(await p.locator('.shared-map-status').textContent() === 'History · revision 1' &&
+      await p.locator('.document-heading p').textContent() === map.title &&
+      await p.locator('#context-count').textContent() === '0', 'Historical view preserves the original revision');
+    await p.locator('#dataset-select').selectOption('');
+    await p.locator('[data-node=review]').waitFor();
+    assert(await p.locator('.shared-map-status').count() === 0, 'Local example stays independent of live state');
     assert(errors.length === 0, 'No browser page errors');
     return { checks, count: checks.length, errors };
   } finally { await a.close(); await b.close(); }

@@ -3,21 +3,22 @@ import {presentMap,mapConnections} from './evidence-map.js';
 import {seedNodes} from './seed.js';
 import {avatarChoices,avatarSvg} from './avatars.js';
 import {loadSharedMap,connectSharedWorkspace} from './live-workspace.js';
-import {mountSimulationReview} from './simulation-review.js';
 import {createCardMotion} from './card-motion.js';
 import {mountModelMapReview} from './model-map-review.js';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const format=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
-const params=new URLSearchParams(location.search),isEvidence=params.get('example')!=='returns';
-let evidenceRoot='../../simulation/evidence/multi-employee-map-20261022';
-const revision=params.get('version')==='v1'?'v1':'v2';
-let evidence=null,shared=null,sharedClient=null;
-if(isEvidence){shared=await loadSharedMap(params);if(shared){evidenceRoot=shared.source_root;evidence=presentMap(shared.map,evidenceRoot)}}
-if(isEvidence){
- try{if(!evidence){const response=await fetch(`${evidenceRoot}/maps/workflow.${revision}.json`);if(!response.ok)throw Error('Map unavailable');evidence=presentMap(await response.json(),evidenceRoot)}}
- catch(error){document.querySelector('.document').innerHTML='<h1>Could not load the recorded map</h1><p>Reload this page using the local AEVN preview server.</p>';throw error}
+const params = new URLSearchParams(location.search);
+let shared = null;
+try {
+  shared = await loadSharedMap(params);
+} catch (error) {
+  $('.document').innerHTML = '<h1>Could not load this map</h1><a href="./">Open the workspace</a>';
+  throw error;
 }
+let sharedClient = null;
+let evidenceRoot = shared?.source_root;
+let evidence = shared ? presentMap(shared.map, evidenceRoot) : null;
 const key=evidence?'aevn.workflow-evidence.'+evidence.map.map_id+'.v1':'aevn.workflow-people.v1';
 const initialPeople=[{id:'riley',name:'Riley',role:'Returns',avatar:1},{id:'taylor',name:'Taylor',role:'Workshop',avatar:0},{id:'jordan',name:'Jordan',role:'Finance',avatar:3},{id:'casey',name:'Casey',role:'Dispatch',avatar:4},{id:'alex',name:'Alex',role:'Supervisor',avatar:6},{id:'morgan',name:'Morgan',role:'Client',avatar:2,external:true}];
 if(evidence)initialPeople.splice(0,initialPeople.length,...evidence.people);
@@ -123,9 +124,8 @@ function draw(){
 function select(id){if(!nodes[id])return;selected=id;$$('[data-node]').forEach(b=>{b.classList.toggle('selected',b.dataset.node===id);b.setAttribute('aria-pressed',b.dataset.node===id)});$$('[data-edge-from]').forEach(e=>e.classList.toggle('active-edge',e.dataset.edgeFrom===id||e.dataset.edgeTo===id));detail();openPeek();if(evidence){const n=$(`[data-node="${CSS.escape(id)}"]`);if(n){pan={x:(worldWidth/2-parseFloat(n.style.left)-112.5)*scale,y:(worldHeight/2-parseFloat(n.style.top)-73)*scale};applyTransform()}}}
 function detail(){
  if(!selected){$('#detail').innerHTML='<div class="member-empty">Select an activity after adding it to the map.</div>';return}
- const n=nodes[selected],notes=contexts.filter(c=>c.node===selected);$('#detail').innerHTML=`<div class="detail-content"><span class="status-label ${n.status}"><i></i>${{recorded:evidence?.map.scope?.synthetic?'Simulated screen activity':'Seen in the recording',reported:n.custom?'Reported in added context':'Reported, not directly filmed',pending:'Awaiting confirmation'}[n.status]}</span><h2>${esc(n.title)}</h2><p>${esc(n.description)}</p><div class="people-in-step"><div class="section-label">The people involved</div><div class="participant-list">${n.participants.map(id=>`<button class="participant" data-participant="${esc(id)}" aria-label="Follow ${esc(person(id).name)} in this step">${face(id)}<span><b>${esc(person(id).name)}</b><small>${esc(person(id).role)}</small></span></button>`).join('')}</div></div><div class="facts">${n.facts.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div><div class="evidence"><div class="evidence-label">${icon(n.environment==='Off-screen'?'box':'scan',13)} ${n.environment==='Off-screen'?'Evidence beyond the screen':'Source evidence'}</div><p>${esc(n.evidence)}</p>${typeof n.time==='number'?`<button class="source-link" id="open-evidence">${icon('play',12)} ${esc(evidence?(person(n.actor).name+' · Recording evidence'):'Riley’s recording')} · ${format(n.time)} ${icon('chevron',11)}</button>`:''}</div><div class="detail-note">${esc(n.note)}</div><div class="detail-actions"><button class="outline-btn" id="add-context">${icon('plus',12)} Add evidence</button><button class="outline-btn" id="ask-context">${icon('reply',12)} Ask a question</button></div>${notes.length?`<div class="context-list"><div class="section-label">Added context · ${notes.length}</div>${notes.map(c=>`<div class="context-item"><div class="context-meta">${face(c.author,'tiny')} ${esc(person(c.author).name)} · ${esc(c.type)} · ${new Date(c.created).toLocaleDateString()}</div>${c.question?`<p class="question-line">${esc(c.question)}</p>`:''}<p>${esc(c.answer||'Question saved. No answer yet.')}</p>${c.reference?`<span class="source-ref">Reference: ${esc(c.reference)}</span>`:''}<p class="question-line" style="margin-top:7px">${c.answer?'Attributed context · not independently verified':'Local draft · not sent to anyone'}</p></div>`).join('')}</div>`:''}</div>`;
+ const n=nodes[selected],notes=contexts.filter(c=>c.node===selected);$('#detail').innerHTML=`<div class="detail-content"><span class="status-label ${n.status}"><i></i>${{recorded:evidence?.map.scope?.synthetic?'Simulated screen activity':'Seen in the recording',reported:n.custom?'Reported in added context':'Reported, not directly filmed',pending:'Awaiting confirmation'}[n.status]}</span><h2>${esc(n.title)}</h2><p>${esc(n.description)}</p><div class="people-in-step"><div class="section-label">The people involved</div><div class="participant-list">${n.participants.map(id=>`<button class="participant" data-participant="${esc(id)}" aria-label="Follow ${esc(person(id).name)} in this step">${face(id)}<span><b>${esc(person(id).name)}</b><small>${esc(person(id).role)}</small></span></button>`).join('')}</div></div><div class="facts">${n.facts.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div><div class="evidence"><div class="evidence-label">${icon(n.environment==='Off-screen'?'box':'scan',13)} ${n.environment==='Off-screen'?'Evidence beyond the screen':'Source evidence'}</div><p>${esc(n.evidence)}</p>${!evidence && typeof n.time==='number' ? `<small class="sample-time">Riley’s example · ${format(n.time)}</small>` : ''}</div><div class="detail-note">${esc(n.note)}</div><div class="detail-actions"><button class="outline-btn" id="add-context">${icon('plus',12)} Add evidence</button><button class="outline-btn" id="ask-context">${icon('reply',12)} Ask a question</button></div>${notes.length?`<div class="context-list"><div class="section-label">Added context · ${notes.length}</div>${notes.map(c=>`<div class="context-item"><div class="context-meta">${face(c.author,'tiny')} ${esc(person(c.author).name)} · ${esc(c.type)} · ${new Date(c.created).toLocaleDateString()}</div>${c.question?`<p class="question-line">${esc(c.question)}</p>`:''}<p>${esc(c.answer||'Question saved. No answer yet.')}</p>${c.reference?`<span class="source-ref">Reference: ${esc(c.reference)}</span>`:''}<p class="question-line" style="margin-top:7px">${c.answer?'Attributed context · not independently verified':'Local draft · not sent to anyone'}</p></div>`).join('')}</div>`:''}</div>`;
  $$('[data-participant]').forEach(b=>b.onclick=()=>{focus=b.dataset.participant;team();if(mode==='company'){draw();select(n.id)}else draw()});
- if($('#open-evidence'))$('#open-evidence').onclick=()=>openVideo(n.time,n.title,n.links?.[0]);
  if(evidence){
   const section=document.createElement('section');section.className='evidence-citations';
   section.innerHTML=`<h3>${evidence.map.scope?.synthetic?'Dataset evidence':'Recording evidence'}</h3>${(n.links||[]).map((c,i)=>`<button class="source-link" data-citation="${i}">${c.recording?esc(c.recording)+' · '+format(c.time):esc(c.source_id)+' · '+esc(c.id)} · ${esc(c.title)}</button>`).join('')}<p class="detail-note">${evidence.map.scope?.synthetic?'Sources are invented recording-like observations. No video or media time exists.':'Times locate source states; they are not exact action times. A source may show a report or requested work.'}</p>${n.states?.length?'<h3>Saved states & drafts</h3>'+n.states.map(state=>`<p class="detail-note">${esc(state.label||state.summary||state.id)} · ${esc(state.status||state.state||'')}</p>`).join(''):''}`;
@@ -133,7 +133,7 @@ function detail(){
   section.querySelectorAll('[data-citation]').forEach(b=>b.onclick=()=>{const c=n.links[Number(b.dataset.citation)];if(c.recording)openVideo(c.time,c.title,c);else openDatasetSource(c)});
   const applicability=evidence.map.policy_applicability;
   if(applicability&&[applicability.historical_policy.reference_node_id,applicability.historical_policy.decision_node_id].includes(n.id)){
-   const update=document.createElement('button');update.className='source-link policy-update-link';update.textContent='Newer policy report · View change and preserved history';update.onclick=()=>$('#map-changes').click();section.prepend(update);
+   const update=document.createElement('button');update.className='source-link policy-update-link';update.textContent='Newer policy report · View revision history';update.onclick=()=>$('#map-history').click();section.prepend(update);
   }
  }
 
@@ -186,7 +186,7 @@ function activityDialog(){const from=selected;openDialog(`<div class="dialog-kic
 }
 $('#add-activity').onclick=activityDialog;
 const videoModal=$('#video-modal'),video=$('#video');let videoFocus=null;
-function openVideo(time,title,citation){stopWalk();videoFocus=document.activeElement;videoModal.hidden=false;document.body.style.overflow='hidden';$('#video-title').textContent=title;$('#video-subtitle').textContent=(citation?citation.recording:'Original simulation recording · Riley')+' · '+format(time);$('#video-error').hidden=true;video.onloadedmetadata=()=>video.currentTime=time;const source=citation?.url||'../../simulation/evidence/collection-5fps-20261019/input/5fps/recording.mp4';if(video.getAttribute('src')!==source){video.preload='metadata';video.src=source;video.load()}else if(video.readyState>=1)video.currentTime=time;$('#close-video').focus()}
+function openVideo(time,title,citation){stopWalk();videoFocus=document.activeElement;videoModal.hidden=false;document.body.style.overflow='hidden';$('#video-title').textContent=title;$('#video-subtitle').textContent=citation.recording+' · '+format(time);$('#video-error').hidden=true;video.onloadedmetadata=()=>video.currentTime=time;const source=citation.url;if(video.getAttribute('src')!==source){video.preload='metadata';video.src=source;video.load()}else if(video.readyState>=1)video.currentTime=time;$('#close-video').focus()}
 function closeVideo(){video.pause();videoModal.hidden=true;document.body.style.overflow='';videoFocus?.isConnected&&videoFocus.focus()}
 video.onerror=()=>$('#video-error').hidden=false;$('#close-video').onclick=closeVideo;videoModal.onclick=e=>{if(e.target===videoModal)closeVideo()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!dialog.hidden)closeDialog();else if(!videoModal.hidden)closeVideo();else if(!$('#search-results').hidden){$('#search-results').hidden=true;$('#map-query').focus()}else if($('#step-peek').classList.contains('open')){closePeek()}else{toggleHelp(false);dismissMobileSidebar();stopWalk()}}if(e.key==='Tab'){const active=!dialog.hidden?dialog:!videoModal.hidden?videoModal:null;if(!active)return;const elements=[...active.querySelectorAll('button,input,textarea,select,video,a[href]')].filter(e=>!e.disabled&&e.getClientRects().length);const first=elements[0],last=elements.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}}});
@@ -203,7 +203,10 @@ $('#close-sidebar').onclick=$('#sidebar-scrim').onclick=()=>dismissMobileSidebar
 $('#heading-people').onclick=directoryDialog;
 $('#find-map').onclick=()=>{dismissMobileSidebar();$('#map-query').focus()};
 $('#map-home').onclick=()=>{query='';$('#map-query').value='';closePeek(false);dismissMobileSidebar();if(mode!=='company')changeMode('company');else{focus=null;team();draw()}window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
-$('#sources-page').onclick=()=>{dismissMobileSidebar();openDialog(`<div class="dialog-kicker">Source library · 1 recording</div><h2 id="dialog-title">The work, as it happened.</h2><p class="intro">The map is drawn from this recording and attributed context. Other participants do not have their own recordings here.</p><button class="source-recording-row" id="play-source">${face('riley')}<span><b>Riley · Equipment returns</b><small>08:16 · Simulation recording · R41</small></span>${icon('play',20)}</button><p class="form-note">Every recorded step links to a timestamp in this same source.</p>`);$('#play-source').onclick=()=>{closeDialog();openVideo(0,'Riley · Equipment returns')}};
+$('#sources-page').onclick=()=>{
+ dismissMobileSidebar();
+ openDialog(`<div class="dialog-kicker">Equipment returns · R41</div><h2 id="dialog-title">Example sources</h2><p class="intro">This example combines Riley’s timeline with reports from other people. The timestamps refer to the original 08:16 recording. The video is not included.</p>`);
+};
 $('#notes-page').onclick=()=>{dismissMobileSidebar();openDialog(`<div class="dialog-kicker">Questions & context</div><h2 id="dialog-title">What the screen can’t tell us.</h2><p class="intro">Keep answers attached to the moment they explain.</p>${contexts.length?contexts.map(c=>`<button class="context-nav-row" data-context-node="${esc(c.node)}"><b>${esc(nodes[c.node]?.title||'Activity')}</b><span>${esc(c.question||c.answer)}</span><small>${esc(person(c.author).name)} · ${c.answer?'Attributed answer':'Unsent question'}</small></button>`).join(''):'<div class="context-empty">No notes yet. Open a step, then choose <b>Ask a question</b> or <b>Add evidence</b>.</div>'}<p class="form-note">These are local notes. Nothing is sent to an employee automatically.</p>`);$$('[data-context-node]').forEach(b=>b.onclick=()=>{const id=b.dataset.contextNode;closeDialog();if(!visibleIds.includes(id)){mode=['review','ask','proof'].includes(id)?'employee':'company';focus=mode==='employee'?defaultPerson:null;$('.switch').classList.toggle('company',mode==='company');$$('[data-mode]').forEach(t=>{t.setAttribute('aria-selected',t.dataset.mode===mode);t.tabIndex=t.dataset.mode===mode?0:-1});$('#map-panel').setAttribute('aria-labelledby',mode+'-tab');team();draw()}select(id)})};
 function applySearch(){
  const q=query.toLowerCase().trim(),result=$('#search-results');$('#reset-search').hidden=!q;
@@ -225,25 +228,26 @@ const mobileSidebar=matchMedia('(max-width:850px)');function syncSidebar(){docum
 $('#context-count').textContent=contexts.length;
 if(evidence){
  const m=evidence.map;document.title=(m.title||m.map_id)+' · AEVN workflow map';
- $('.sidebar-brand small').textContent=m.scope.organization_as_displayed;
+ $('.sidebar-brand small').textContent=m.scope?.organization_as_displayed||'Company';
  $('.breadcrumb').children[1].textContent=m.scope?.organization_as_displayed||'Company';$('.breadcrumb b').textContent=m.case?.order_reference||m.map_id;
- $('.document-heading h1').textContent=shared?'The work, across your team.':'An order, across the team.';$('.document-heading p').textContent=m.title||m.map_id;
- $('#map-home').innerHTML=icon('network')+(m.scope?.synthetic?' Company process ':' Recorded order ')+'<span class="nav-count">'+esc(m.case?.order_reference||m.map_id)+'</span>';
+ $('.document-heading h1').textContent='The work, across your team.';$('.document-heading p').textContent=m.title||m.map_id;
+ $('#map-home').innerHTML=icon('network')+(m.scope?.synthetic?' Company process ':' Workflow ')+'<span class="nav-count">'+esc(m.case?.order_reference||m.map_id)+'</span>';
  $('#sources-page').innerHTML=icon('play')+(m.scope?.synthetic?' Activity datasets ':' Source recordings ')+'<span class="nav-count">'+new Set(Object.values(m.evidence_registry).map(c=>c.source_id||c.recording_id).filter(Boolean)).size+'</span>';
- $('.bottom-note').textContent='Simulated company · 3 recordings · 30 observations · Employee reports remain attributed. Local notes do not revise the source map.';
- $('.preview-label').textContent='Recorded test · '+revision;
- const controls=document.createElement('div');controls.className='map-evidence-controls';
- controls.innerHTML=`<label>Map <select id="dataset-select"><option value="cedar">Cedar · 3 employees</option><option value="returns">Equipment returns · earlier example</option></select></label><label>History <select id="revision-select"><option value="v2" ${revision==='v2'?'selected':''}>Updated · employee report</option><option value="v1" ${revision==='v1'?'selected':''}>Original · recordings</option></select></label><button class="outline-btn" id="map-changes">${icon('clock',14)} What changed?</button>`;
+ $('.preview-label').textContent = m.scope?.synthetic ? 'Fictional company' : 'Shared map';
+ const controls = document.createElement('div');
+ controls.className = 'map-evidence-controls';
+ controls.innerHTML = '<label>Map <select id="dataset-select"></select></label>';
  $('.document-heading').after(controls);
- $('#dataset-select').onchange=e=>location.search=e.target.value==='returns'?'?example=returns':'';
- $('#revision-select').onchange=e=>location.search='?version='+e.target.value;
- $('#map-changes').onclick=()=>{
- const m=evidence.map,update=m.policy_updates?.[0];openDialog(`<div class="dialog-kicker">Map history · ${esc(revision)}</div><h2 id="dialog-title">${update?'A new rule, with its source.':'The original recorded case.'}</h2>${update?`<p class="intro">${esc(m.update_source_registry[update.source_id].verbatim_text)}</p><p>Reported by ${esc(person(update.attributed_actor_id).name)} · Synthetic employee answer</p><div class="facts"><div><span>Effective, as reported</span><b>${esc(update.effective_at)}</b></div><div><span>Reported</span><b>${esc(update.reported_at)}</b></div><div><span>Independent confirmation</span><b>Not supplied</b></div></div><p class="detail-note">The original decision is preserved. Stock, credit and customer consent were not rechecked by this report.</p>`:'<p class="intro">This version contains the three recordings before the later policy report was added.</p>'}<p class="form-note">This is a saved test revision. Automatic background updates are not connected.</p>`);
- };
- $('#sources-page').onclick=()=>{const m=evidence.map;if(m.scope?.synthetic){const sources=[...new Map(Object.values(m.evidence_registry).map(c=>[c.source_id,c])).values()];openDialog(`<div class="dialog-kicker">Source library · ${sources.length} datasets</div><h2 id="dialog-title">Explore the employee activity.</h2><div class="loop-list">${sources.map(c=>`<article><b>${esc(c.source_id)}</b><p>${esc(c.observed_at)}</p><a class="source-link" href="${esc(c.artifact_url)}" target="_blank" rel="noopener">Open activity JSON →</a></article>`).join('')}</div><p class="form-note">These are fictional recording-like datasets. No videos exist and no real personal data is included.</p>`);return}openDialog(`<div class="dialog-kicker">Source library · 3 recordings</div><h2 id="dialog-title">Watch each person’s work.</h2>${m.employees.map(p=>{const c=m.evidence_registry[p.observation_ids[0]];return `<button class="source-recording-row" data-recording="${esc(c.recording_id)}">${face(p.id)}<span><b>${esc(p.display_name)}</b><small>${esc(c.recording_id)} · ${esc(p.displayed_role)}</small></span>${icon('play',18)}</button>`}).join('')}<p class="form-note">1080p, encoded at 5 FPS. Fresh capture averaged about 1 FPS. Maya’s clip has a 3.6-second capture gap. This run did not test sensitive-field masking.</p>`);$$('[data-recording]').forEach(b=>b.onclick=()=>{const id=b.dataset.recording;closeDialog();openVideo(0,id,{recording:id,url:evidenceRoot+'/input/'+id+'/recording.mp4'})})};
+ const selector = $('#dataset-select');
+ for (const item of shared.availableMaps) {
+   selector.add(new Option(item.title, item.map_id, false, item.map_id === m.map_id));
+ }
+ selector.add(new Option('Equipment returns · example', ''));
+ selector.onchange = () => location.search = selector.value ? '?map=' + encodeURIComponent(selector.value) : '?example=returns';
+ $('#sources-page').onclick=()=>{const m=evidence.map;if(m.scope?.synthetic){const sources=[...new Map(Object.values(m.evidence_registry).map(c=>[c.source_id,c])).values()];openDialog(`<div class="dialog-kicker">Source library · ${sources.length} datasets</div><h2 id="dialog-title">Explore the employee activity.</h2><div class="loop-list">${sources.map(c=>`<article><b>${esc(c.source_id)}</b><p>${esc(c.observed_at)}</p><a class="source-link" href="${esc(c.artifact_url)}" target="_blank" rel="noopener">Open activity JSON →</a></article>`).join('')}</div><p class="form-note">These are fictional recording-like datasets. No videos exist and no real personal data is included.</p>`);return}openDialog(`<div class="dialog-kicker">Source library · Recordings</div><h2 id="dialog-title">Watch each person’s work.</h2>${m.employees.map(p=>{const c=m.evidence_registry[p.observation_ids[0]];return `<button class="source-recording-row" data-recording="${esc(c.recording_id)}">${face(p.id)}<span><b>${esc(p.display_name)}</b><small>${esc(c.recording_id)} · ${esc(p.displayed_role)}</small></span>${icon('play',18)}</button>`}).join('')}<p class="form-note">Playback requires the original local recording.</p>`);$$('[data-recording]').forEach(b=>b.onclick=()=>{const id=b.dataset.recording;closeDialog();openVideo(0,id,{recording:id,url:evidenceRoot+'/input/'+id+'/recording.mp4'})})};
  $('.switch').classList.add('company');$$('[data-mode]').forEach(b=>{b.setAttribute('aria-selected',b.dataset.mode===mode);b.tabIndex=b.dataset.mode===mode?0:-1});$('#map-panel').setAttribute('aria-labelledby','company-tab');
-}else{
- const link=document.createElement('a');link.href='./';link.className='outline-btn';link.textContent='Open three-employee test';$('.document-heading').after(link);
+}else if(params.get('example')==='returns'){
+ const link=document.createElement('a');link.href='./';link.className='outline-btn';link.textContent='Open workspace';$('.document-heading').after(link);
 }
 account();team();draw();
 
@@ -272,6 +276,9 @@ if(shared){
   modelReview?.refresh();
  };
  sharedClient=connectSharedWorkspace(shared,{apply:applyShared,openDialog,toast});
- await mountSimulationReview(shared,{openDialog,toast});
  modelReview=mountModelMapReview(()=>shared,{openDialog,toast});
+ if(import.meta.env?.MODE==='memory-pilot'&&!shared.historical_view){
+   const {mountMemoryPilot}=await import('./memory-pilot.js');
+   mountMemoryPilot({openDialog});
+ }
 }

@@ -1,16 +1,19 @@
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export async function loadSharedMap(params) {
-  if (params.has('version') || params.get('example') === 'returns') return null;
+  if (params.get('example') === 'returns') return null;
   try {
     const response = await fetch('/api/company-maps');
-    if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) return null;
+    if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
+      if (params.has('map')) throw Error('Shared map service unavailable.');
+      return null;
+    }
     const maps = await response.json();
     const id = params.get('map') || [...maps].sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at)))[0]?.map_id;
     if (!id) return null;
     const at = params.get('at');
     const result = await fetch('/api/company-maps/' + encodeURIComponent(id) + (at ? '?revision=' + encodeURIComponent(at) : ''));
     if (!result.ok) throw Error('Shared map unavailable.');
-    return { ...await result.json(), historical_view: Boolean(at) };
+    return { ...await result.json(), historical_view: Boolean(at), availableMaps: maps };
   } catch (error) { if (params.has('map')) throw error; return null; }
 }
 
@@ -20,14 +23,14 @@ export function connectSharedWorkspace(initial, { apply, openDialog, toast }) {
   const $ = selector => document.querySelector(selector);
   const status = document.createElement('span'); status.className = 'shared-map-status'; status.setAttribute('role', 'status');
   const controls = $('.map-evidence-controls'); controls.append(status);
-  const history = document.createElement('button'); history.className = 'outline-btn'; history.textContent = 'Live history'; controls.append(history);
+  const history = document.createElement('button'); history.id = 'map-history'; history.className = 'outline-btn'; history.textContent = 'Live history'; controls.append(history);
   const button = document.createElement('button'); button.id = 'business-loop'; button.textContent = 'Ideas & results'; $('.sidebar-nav').append(button);
   const localLabel = $('.local-label');
   localLabel.innerHTML = '<i></i> Shared on this Mac <span>Profiles remain a local demo</span>';
   const readonly = Boolean(initial.historical_view);
   const updateStatus = message => { status.textContent = message || `${readonly?'History':'Live'} · revision ${state.revision}`; };
   updateStatus();
-  $('.bottom-note').textContent = 'Simulated company · Shared map history · New answers await reconciliation. Analysis and deployment are not automated yet.';
+  $('.bottom-note').textContent = 'Shared map history · New answers await reconciliation.';
   async function refresh() {
     const response = await fetch(path);
     if (!response.ok) throw Error('Could not refresh the shared map.');

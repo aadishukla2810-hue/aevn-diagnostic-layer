@@ -2,11 +2,9 @@
 
 A recording is evidence, not automatically a workflow. A 3-, 5-, or 7-day observation period may contain fragments of several workflows, repeated instances of one workflow, side work, and intervals that establish nothing. The first goal is a coherent map of how the business currently operates. Workflow Markdown and JSON files should describe the actual steps, owners, inputs, decisions, handoffs, exceptions, and outputs that evidence and employee answers support. **Gap detection and proposed automations are a separate later analysis.**
 
-## Protected video pilot (14 October 2026)
+## Scope
 
-The standalone VPS simulation now has a [protected video extractor and independent diagnostic reviewer](../simulation/extractor/README.md). A fresh model sees only protected recording frames, reconstructs a multi-session draft, and writes matching Markdown/JSON with timestamp evidence and employee questions. A separate reviewer sees the private simulation reference only after extraction. This pilot is synthetic-only and does not implement the production after-recording privacy layer, employee-answer loop, or media retirement.
-
-The older CLI described below still creates structural drafts rather than understanding video. References below to event-only sessions describe that historical recording mode, not every current AEVN recording.
+The retired VPS simulation was a synthetic pilot. The CLI below creates structural drafts. References to event-only sessions describe a historical recording mode.
 
 ## Evidence and output
 

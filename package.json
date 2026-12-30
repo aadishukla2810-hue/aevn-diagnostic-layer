@@ -4,11 +4,12 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "workspace:check": "node --test scripts/workspace.test.mjs",
+    "workspace:e2e": "npm run build && node --test scripts/workspace.e2e.mjs",
+    "pilot": "node scripts/memory-pilot.mjs",
     "company:check": "node --test scripts/company-map.test.mjs",
     "map:activity": "node scripts/map-activity.mjs",
     "map:check": "node --test scripts/activity-map.test.mjs scripts/company-map.test.mjs",
-    "simulation:loop": "node simulation/scenarios/juniper-print-20261023/run.mjs",
-    "simulation:loop:check": "node simulation/scenarios/juniper-print-20261023/evaluate.mjs",
     "dev": "node --env-file-if-exists=.env.local server.mjs",
     "build": "vite build && node scripts/package-workflow-preview.mjs",
     "start": "NODE_ENV=production node --env-file-if-exists=.env.local server.mjs",
@@ -26,11 +27,12 @@
     "ux:check": "node --test scripts/recorder-state.test.mjs"
   },
   "dependencies": {
-    "@vitejs/plugin-react": "latest",
     "lucide-react": "latest",
-    "vite": "latest",
     "react": "latest",
-    "react-dom": "latest"
+    "react-dom": "latest",
+    "vite": "latest"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
 }
